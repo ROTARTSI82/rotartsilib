@@ -111,6 +111,9 @@ variable [Ring R]
 @[simp] theorem one_mul : ∀(a : R), 1 * a = a := Ring.one_mul
 @[simp] theorem mul_one : ∀(a : R), a * 1 = a := Ring.mul_one
 
+@[simp] theorem neg_one_mul {a : R} : (-1) * a = -a := by simp [neg_mul]
+@[simp] theorem mul_neg_one {a : R} : a * (-1) = -a := by simp [mul_neg]
+
 theorem one_unique (n : R) (h : ∀(a : R), n * a = a) : n = 1 :=
   mul_one n ▸ h 1
 

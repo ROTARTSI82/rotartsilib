@@ -6,6 +6,6 @@ public section
 
 universe u v
 
--- #check TopologicalSpace
+#check TopologicalSpace
 
 end
