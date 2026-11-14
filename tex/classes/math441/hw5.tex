@@ -10,7 +10,6 @@
 
 \begin{document}
 
-% https://production-gradescope-uploads.s3-us-west-2.amazonaws.com/uploads/pdf_attachment/file/294481195/MAT441_HW5.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIAV45MPIOWWZEW53M3%2F20261110%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261110T230948Z&X-Amz-Expires=10800&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEH8aCXVzLXdlc3QtMiJGMEQCIEjQG1KNNOU0wuxr4VESToAb804mxKjLwSA8BLrz9kGlAiAcmUXA4MwtTNvZnuIMPuvKfM%2F6GQjU7gffMObyPZ51nSq6BQhIEAAaDDQwNTY5OTI0OTA2OSIMrlRJX5dkOJaIRIRAKpcFwCv7tKolR3SwUgLSW0TcjQEeJgLrD0VyLBpY3JGfpFgKkode8qVqEVNaW8L5%2Fb7en4MRoihZJsIKwCyozZgvGO%2BELdiWwBIWAW5kKo53h9jb6VTIIX3kJe0AIc2gzl%2FuSG250AEbq%2Bb%2BMv90OORvQr9fOeoY%2BjZnYlML5otWvnfkHMX3BUDhLAzSC9Oo7QYPzWr4QUGnV6p322RWTzr1GKAEQxMkHOBjPATaMXxa9wLKzi289RD%2BLMSzBlRxZ9xqUhA7RN0o%2FQ2ryhGIrMqbgk4rdM7tISRT4dvMQYqdCkdE1XDL25ExAD1n2v0JmJWEdW0pRMW%2BKo%2F5Fa0gQdTzcyWcVZbi47GJXFE4nuPIhtgaN87mnDImSXrSxGmNM7k3RlSTG67sQEtTJ3uRV2eui%2F%2FyhSU%2FBoZubUi50Nydre7adWIVIA2pt8bIPE5KrNDVSQUT5UJKBATBzF2C6HBuZl8qbiAPHqgm9xVoBERcP8p9rpKOExHTQ4Lj%2BAVqYhril%2BzVefChiMDHYoGt0%2BOsqbzqSOhLjEv5I9%2Fme3GY%2B4qkrItFHXHPhpYvcp3IMqaKOmQbcAOHRD0IV%2B9N4j2V5po87fRQT1GiRuSt6YQx1yCBshFRiNSyv6YtX7b778gOiHytDQlBBHSrl8c6Pa20JlRYBf58y9HwjF56%2BB6iE8TWj04pFbok4Q7xxQFROuUjeBt9iaz3nD9QU3YFXXLNRUSeaEwyKXUOU9MLpNAyMRMMGjogOEu7uCT6Ov25XyRxfJPqdmVWmn0DLd8dey%2BDnZat39oZbluRz76ZB4%2BpASML28UHnWDztFWt3l73bcqPULB8%2BPOdvlLCrVjYjpI%2FVsNkkH5ZfO3WTjLRzMtdd2DdycbiRMhzMI67ztcGOrIBgjezphY%2F9fJ9j1JPI8qP8l%2BijmMW24ozFhH%2B8eBMlc40XIewq9FgqKaHNxmCT0LqamoqC1I4t16yk7aAbxqesq7d%2Fkc3f6RFHtt%2BGcpUi%2BWm9baooD9fPlrmlUeN2amPaR2CytrrBmhj1%2BqTpCVF6S%2FVfbZbPas3RPwvkeMqPkOXbtGTg8Ho1ooLOlwxbkLJWyd2XlLoK%2FQvQidMobAMSzejCTcUD1%2FN27S5kTR%2BgGiXRw%3D%3D&X-Amz-SignedHeaders=host&X-Amz-Signature=f9fc626b284f7f23711ed393c7b7730f3bba1a598f2c35acc99d17621194cf16
 \begin{center} {\large \textbf{Math 441A -- Homework 5}} \smallskip \\ 
     Grant Yang \hspace{1em} AU26
  \end{center}
@@ -20,21 +19,20 @@
 \begin{enumerate}
 \item If $X$ has the discrete topology with $\tau = \mathcal{P}(X)$, then $A$ must have the discrete topology. Note that the inclusion map $\iota : A \hookrightarrow X$ is continuous, and $\mathcal{P}(A) \subseteq \mathcal{P}(X)$. Thus, for any subset $S \subseteq A$, we have that $S$ is open in $X$, so $\iota^{-1}(S) = S$ must also be open in $A$.
 
-\item If $X$ does not have the discrete topology, $A$ does not necessarily have a topology that is not discrete. For example, take $X = \mathbb R$ with the standard Euclidean topology, and consider $A = \{0, 1, 2\} \subseteq \mathbb R$. TODO TODO TODO TODO
+\item If $X$ does not have the discrete topology, $A$ does not necessarily have a topology that is not discrete. For example, take $X = \mathbb R$ with the standard Euclidean topology, and consider $A = \mathbb N \subseteq \mathbb R$. We can find open balls $B_i = (i - \frac{1}{2}, i + \frac{1}{2})$ so that $A \cap B_i = \{i\}$, and thus the subspace topology on $A$ is discrete.
 \end{enumerate}
 
-\paragraph{Problem 2.} Let $X$ be a Hausdorff space, and let $(x_n) : \mathbb N \to X$ be any convergent sequence. The sequence $(x_n)$ has a unique limit point.
+\paragraph{Problem 2.} Let $X$ be a Hausdorff space, and let $(x_n) : \mathbb N \to X$ be any convergent sequence. The sequence $(x_n)$ has a unique limit.
 \begin{proof}
-    Let $a, b \in X$ be any two limit points of $(x_n)$, and assume for contradiction that $a \neq b$. Then, by the Hausdorff property, find two disjoint open sets $U_a \ni a$ and $U_b \ni b$. By the definition of convergence, choose $N$ such that $\forall n > N, x_n \in U_a$ and $M$ such that $\forall n > M, x_n \in U_b$. Then, consider $i = 1 + \max(N, M)$, which must have the property that $x_i \in U_a$ and $x_i \in U_b$. However, this contradicts the property that $U_a$ and $U_b$ are disjoint sets, that is $U_a \cap U_b = \varnothing$. Thus, $a = b$.
+    Let $a, b \in X$ be any two limits of $(x_n)$, and assume for contradiction that $a \neq b$. Then, by the Hausdorff property, find two disjoint open sets $U_a \ni a$ and $U_b \ni b$. By the definition of convergence, choose $N$ such that $\forall n > N, x_n \in U_a$ and $M$ such that $\forall n > M, x_n \in U_b$. Then, consider $i = 1 + \max(N, M)$, which must have the property that $x_i \in U_a$ and $x_i \in U_b$. However, this contradicts the property that $U_a$ and $U_b$ are disjoint sets, that is $U_a \cap U_b = \varnothing$. Thus, $a = b$.
 \end{proof}
 
-Without the property of being Hausdorff, limit points are not unique. For example, we can take $X = \{0, 1\}$ with the indiscrete topology $\tau = \{\varnothing, X\}$. The constant sequence $x_n = 0$ converges both to $0$ and to $1$.
-
-Compact Hausdorff space my beloved.
+Without the property of being Hausdorff, limits are not unique. For example, we can take $X = \{0, 1\}$ with the indiscrete topology $\tau = \{\varnothing, X\}$. The constant sequence $x_n = 0$ converges both to $0$ and to $1$.
+% Compact Hausdorff space my beloved.
 
 
 \newpage{}
-\paragraph{Problem 3.} Let $X$ be a topological space and $p \in X$. A neighborhood basis $\mathcal{B}_p$ is a collection of open neighborhoods of $p$ such that every open neighborhood of $p$ is a superset of some $B_i \in \mathcal{B}_p$. Let $X$ be first countable, i.e. every point contains a countable neighborhood basis, and let $f : X \to Y$. If $f$ satisfies the property that $f(x_n) \to f(x)$ for all convergent sequences $(x_n) \to x$, then $f$ is continuous. 
+\paragraph{Problem 3.} Let $X$ be a topological space and $p \in X$. A neighborhood basis $\mathcal{B}_p$ is a collection of open neighborhoods of $p$ such that every open neighborhood of $p$ is a superset of some $B \in \mathcal{B}_p$. Let $X$ be first countable, i.e. every point contains a countable neighborhood basis, and let $f : X \to Y$. If $f$ satisfies the property that $f(x_n) \to f(x)$ for all convergent sequences $(x_n) \to x$, then $f$ is continuous. 
 
 \begin{proof}
     % Let $U \subseteq Y$ be any open set, and let $x \in f^{-1}(U)$ be any point in the preimage. Take a countable open neighborhood basis $\mathcal{B} = \{B_i\}_{i \in \mathbb N}$ at $x$, and define $A_n$ as $A_1 = B_1$ while $A_{n+1} = A_n \cap B_{n+1}$. Note that for all $i$, $A_i$ is open as it is the finite intersection of open sets, and $A_1 \supseteq A_2 \supseteq \dots$. Define a sequence $x_n$ by choosing $x_i \in A_i$. Since every open neighborhood of $x$ is a superset of some $B_i$, it is also the superset of some $A_i$. Thus, $x_n \to x$, so $f(x_n) \to f(x)$, and we can choose $N$ such that $\forall n > N, f(x_n) \in U$.
@@ -44,12 +42,19 @@ Compact Hausdorff space my beloved.
 
     Now, assume for contradiction that $f$ is not continuous. Let $U\subseteq Y$ be an open set such that $f^{-1}(U)$ is not open. By the contrapositive of the paragraph above, let $x \in f^{-1}(U)$ be a point such that every open neighborhood $V \ni x$ contains some $\tilde{x} \not\in f^{-1}(U)$, i.e. $V \cap f^{-1}(U)^C \neq \varnothing$. 
     
-    At $x$, take a countable open neighborhood basis $\mathcal{B}_x = \{B_i\}_{i \in \mathbb N}$. Define $A_n$ as $A_1 = B_1$ while $A_{n+1} = A_n \cap B_{n+1}$. For all $i$, we must have that $x \in A_i$, and $A_i$ must be open as it is the finite intersection of open sets. Define a sequence $x_n$ by choosing $x_i \in A_i \cap f^{-1}(U)^C$. By the definition of $A_i$, we have $A_1 \supseteq A_2 \supseteq A_3 \supseteq \dots$, and every neighborhood $V \ni x$ must be the superset of some $B_i$ and thus some $A_i$. Thus, $x$ is a limit of $x_n$, but since $x_i \in f^{-1}(U)^C$, we must have that $f(x_i) \not\in U$ for all $i$. Then, the open set $U \ni f(x)$ is a direct counterexample showing that $f(x)$ is not a limit of $f(x_n)$, a contradiction with the property of $f$.
+    At $x$, take a countable open neighborhood basis $\mathcal{B}_x = \{B_i\}_{i \in \mathbb N}$. Define $A_n$ as $A_1 = B_1$ while $A_{n+1} = A_n \cap B_{n+1}$. For all $i$, we must have that $x \in A_i$, and $A_i$ must be open as it is the finite intersection of open sets. Define a sequence $x_n$ by choosing $x_i \in A_i \cap f^{-1}(U)^C$. By the definition of $A_i$, we have $A_1 \supseteq A_2 \supseteq A_3 \supseteq \dots$. Let $V \ni x$ be any neighborhood of $x$, and note that by the definition of neighborhood base, we must have some $N \in \mathbb N$ such that $V \supseteq B_N \supseteq A_N$. Further, for all $n > N$, we get $V \supseteq A_N \supseteq A_n$, so $x$ is a limit of $x_n$. However, since $x_i \in f^{-1}(U)^C$, we must have that $f(x_i) \not\in U$ for all $i$. Then, the open set $U \ni f(x)$ is a direct counterexample showing that $f(x)$ is not a limit of $f(x_n)$, a contradiction with the property of $f$.
 \end{proof}
 
-I love filters.
+% I love filters.
 
-This statement is not true when $X$ is not first countable. For example, take TODO TODO TODO TODO
+This statement is not true when $X$ is not first countable. I looked for a counterexample but it was way too hard so I just looked it up (\href{https://math.stackexchange.com/questions/1457267/sequential-continuity-does-not-imply-continuity}{StackExchange}).
+
+Take $\mathbb R$ with the co-countable topology, and let $(x_n)$ be any convergent sequence in $\mathbb R$ with limit $x$. Let $S = \{x_i : i \in \mathbb N\}$ denote the image of the sequence, and let $F = S \setminus \{x\}$. Note that $U = F^C$ is an open neighborhood of $x$, so there must exist $N \in \mathbb N$ such that $\forall n > N, x_n \in U$. Then, $U \cap S$ must be nonempty, and $U \cap S = \{x\}$, so $\forall n > N, x_n = x$. All convergent sequences $(x_n)$ in this space are eventually constant, so all functions from this space are sequentially continuous.
+
+Thus, it suffices to show that there exists a discontinuous function from this space. Define $f : \mathbb R_\text{co-countable} \to \{0, 1\}_\text{discrete}$:
+\[f(x) = \begin{cases}1 & x \le 0 \\ 0 & \text{otherwise.}\end{cases}\]
+This function is not continuous as $f^{-1}(\{1\}) =(-\infty, 0]$, and that interval is not the complement of any countable set.
+
 
 \end{document}
 

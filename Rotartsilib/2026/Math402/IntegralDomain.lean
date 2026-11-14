@@ -62,9 +62,6 @@ theorem not_zeroDivisor_of_isUnit (ha : Unit a) : ¬ZeroDivisor a :=
 theorem not_isUnit_of_zeroDivisor {a : R} (ha : ZeroDivisor a) : ¬Unit a :=
   fun h₂ ↦ not_zeroDivisor_and_unit ⟨h₂, ha⟩
 
-theorem isUnit_of_not_zeroDivisor {a : R} (ha : ¬ZeroDivisor a) : Unit a := by
-  sorry
-
 end Ring
 
 instance {R} [Field R] : IntegralDomain R where
