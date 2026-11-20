@@ -1,0 +1,144 @@
+
+
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb, mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage{float}
+\usepackage[hmargin=1in,vmargin=1in]{geometry}\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\usepackage{multicol}
+\usepackage{wasysym}
+\usepackage{fontawesome5}
+\usepackage{tasks}
+
+\begin{document}
+
+\begin{center} 
+    {\large \textbf{Math 402A -- Homework 6}}
+    \smallskip \\ 
+    Grant Yang \hspace{1em} AU26
+\end{center}
+
+\paragraph{Problem 1.} (p. 123, \#3 (all parts)) Factorization of each as a product of irreducibles in $\mathbb Q[x]$, in $\mathbb R[x]$, and in $\mathbb C[x]$.
+\begin{enumerate}
+    \item[(a)] $\begin{aligned}[t]
+        x^4 - 2 &= x^4 - 2 \in \mathbb Q[x] \qquad (\text{Eisenstein with } p = 2) \\
+        &= \left(x + \sqrt{\sqrt{2}}\right)\left(x-\sqrt{\sqrt{2}}\right)(x^2 + \sqrt{2}) \in \mathbb R[x] \\
+        &= \left(x + \sqrt{\sqrt{2}}\right)\left(x-\sqrt{\sqrt{2}}\right)\left(x + i\sqrt{\sqrt{2}}\right)\left(x - i\sqrt{\sqrt{2}}\right) \in \mathbb C[x].
+    \end{aligned}$
+    \item[(b)] $\begin{aligned}[t]
+        x^3 + 1 &= (x-1)(x^2 + x+1) \in \mathbb Q[x] \\
+        &= (x-1)(x^2 + x + 1) \in \mathbb R[x] \\
+        &= (x-1)\left(x+\tfrac{1}{2}(1 + i\sqrt{3})\right)\left(x+\tfrac{1}{2}(1 - i\sqrt{3})\right) \in \mathbb C[x].
+    \end{aligned}$
+    \item[(c)] $\begin{aligned}[t]
+        x^3 - x^2 - 5x + 5 &= (x-1)(x^2 - 5) \in \mathbb Q[x] \\
+        &= (x-1)(x + \sqrt{5})(x - \sqrt{5}) \in \mathbb R[x] \\
+        &= (x-1)(x+\sqrt{5})(x-\sqrt{5}) \in \mathbb C[x].
+    \end{aligned}$
+\end{enumerate}
+
+\paragraph{Problem 2.} (p. 123, \#5) A polynomial of odd degree in $\mathbb R[x]$ with no multiple roots has an odd number of real roots.
+
+\begin{proof}
+    Let $f$ be any polynomial of odd degree, and consider the unique factorization of $f$ into irreducibles. Over $\mathbb R[x]$, the only irreducible polynomials are linear and quadratic. Assume that $f$ can be written as a product of $k$ linear terms and $\ell$ quadratic terms, and note that $f$ will have exactly $k$ distinct real roots. However, $\deg(f) = 2\ell + k$, so $k$ must be odd.
+\end{proof}
+
+\paragraph{Problem 3.} (p. 129, \#1 (b,c)) Let $f(x), g(x), p(x) \in \mathbb F[x]$, with $p(x) \neq 0$. Determine if $f(x) \equiv g(x) \pmod{p(x)}$.
+\begin{enumerate}
+\item[(b)] $f(x) = x^4 + x^2 + x + 1$; $g(x) = x^4 + x^3 + x^2 + 1$; and $p(x) = x^2 + x$ over $\mathbb F = \mathbb Z_2$. TODO TODO
+\item[(c)] $f(x) = 3x^5 + 4x^4 + 5x^3 - 6 x^2 + 5x - 7$; $g(x) = 2x^5 + 6x^4 + x^3 + 2x^2 + 2x - 5$; and $p(x) = x^3 - x^2 + x - 1$ over $\mathbb F = \mathbb R$. TODO TODO
+\end{enumerate}
+
+\paragraph{Problem 4.} (p. 129, \#3) There are 8 distinct congruence classes in $\mathbb Z_2[x] / \langle x^3 + x + 1 \rangle$.
+\begin{tasks}(4)
+    \task[1)] $0$
+    \task[2)] $1$
+    \task[3)] $x$
+    \task[4)] $x^2$
+    \task[5)] $x + 1$
+    \task[6)] $x^2 + x$
+    \task[7)] $x^2 + x + 1$
+    \task[8)] $x^2 + 1$
+\end{tasks}
+
+\paragraph{Problem 5.} (p. 134, \#2) Multiplication and addition tables for $\mathbb Z_3 / \langle x^2 + 1 \rangle$. This is a finite field.
+
+\begin{table}[H]
+    \centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline$\times$  & $\mathbf{0}$ & $\mathbf{1}$ & $\mathbf{1+x}$ & $\mathbf{2x}$ & $\mathbf{1+2x}$ & $\mathbf{2}$ & $\mathbf{2+2x}$ & $\mathbf{x}$ & $\mathbf{2+x}$\\\hline
+$\mathbf{0}$    & $0$          & $0$          & $0$            & $0$           & $0$             & $0$          & $0$             & $0$          & $0$\\\hline
+$\mathbf{1}$    & $0$          & $1$          & $1+x$          & $2x$          & $1+2x$          & $2$          & $2+2x$          & $x$          & $2+x$\\\hline
+$\mathbf{1+x}$  & $0$          & $1+x$        & $2x$           & $1+2x$        & $2$             & $2+2x$       & $x$             & $2+x$        & $1$\\\hline
+$\mathbf{2x}$   & $0$          & $2x$         & $1+2x$         & $2$           & $2+2x$          & $x$          & $2+x$           & $1$          & $1+x$\\\hline
+$\mathbf{1+2x}$ & $0$          & $1+2x$       & $2$            & $2+2x$        & $x$             & $2+x$        & $1$             & $1+x$        & $2x$\\\hline
+$\mathbf{2}$    & $0$          & $2$          & $2+2x$         & $x$           & $2+x$           & $1$          & $1+x$           & $2x$         & $1+2x$\\\hline
+$\mathbf{2+2x}$ & $0$          & $2+2x$       & $x$            & $2+x$         & $1$             & $1+x$        & $x$             & $1+2x$       & $2$\\\hline
+$\mathbf{x}$    & $0$          & $x$          & $2+x$          & $1$           & $1+x$           & $2x$         & $1+2x$          & $2$          & $2+2x$\\\hline
+$\mathbf{2+x}$  & $0$          & $2+x$        & $1$            & $1+x$         & $2x$            & $1+2x$       & $2$             & $2+2x$       & $x$\\\hline
+\end{tabular}
+
+\vspace{0.5em}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline$\times$  & $\mathbf{0}$ & $\mathbf{1}$ & $\mathbf{1+x}$ & $\mathbf{2x}$ & $\mathbf{1+2x}$ & $\mathbf{2}$ & $\mathbf{2+2x}$ & $\mathbf{x}$ & $\mathbf{2+x}$\\\hline
+$\mathbf{0}$    & $0$          & $1$          & $1+x$          & $2x$          & $1+2x$          & $2$          & $2+2x$          & $x$          & $2+x$\\\hline
+$\mathbf{1}$    & $1$          & $2$          & $2+x$          & $1+2x$        & $2+2x$          & $0$          & $2x$            & $1+x$        & $x$\\\hline
+$\mathbf{1+x}$  & $1+x$        & $2+x$        & $2+2x$         & $1$           & $2$             & $x$          & $0$             & $1+2x$       & $2x$\\\hline
+$\mathbf{2x}$   & $2x$         & $1+2x$       & $1$            & $x$           & $1+x$           & $2+2x$       & $2+x$           & $0$          & $2$\\\hline
+$\mathbf{1+2x}$ & $1+2x$       & $2+2x$       & $2$            & $1+x$         & $2+x$           & $2x$         & $x$             & $1$          & $0$\\\hline
+$\mathbf{2}$    & $2$          & $0$          & $x$            & $2+2x$        & $2x$            & $1$          & $1+2x$          & $2+x$        & $1+x$\\\hline
+$\mathbf{2+2x}$ & $2+2x$       & $2x$         & $0$            & $2+x$         & $x$             & $1+2x$       & $1+x$           & $2$          & $1$\\\hline
+$\mathbf{x}$    & $x$          & $1+x$        & $1+2x$         & $0$           & $1$             & $2+x$        & $2$             & $2x$         & $2+2x$\\\hline
+$\mathbf{2+x}$  & $2+x$        & $x$          & $2x$           & $2$           & $0$             & $1+x$        & $1$             & $2+2x$       & $1+2x$\\\hline
+\end{tabular}
+
+\end{table}
+
+\paragraph{Problem 6.} (p. 134, \#6) In $\mathbb Q[x] / \langle x^2 - 2 \rangle$, every element is in the equivalence class $[r x + s]$ for some $r, s \in \mathbb Q$. This is because all remainders upon division by $x^2 - 2$ have degree $< 3$. Then, since $x^2 \equiv 2$, we get
+\begin{align*} 
+    [a x + b][c x + d] &= [(ad + bc) x + (bd + 2ac)] \\ 
+    [a x + b] + [c x + d] &= [(a + c) x + (b + d)]
+\end{align*}
+
+\paragraph{Problem 7.} (p. 134, \#11) $\mathbb Q[x] / \langle x^2 \rangle$ is not a field.
+
+\begin{proof}
+    Clearly, the equivalence class $[x]$ is a zero divisor as $[x]\cdot [x] = 0$ but $[x] \neq 0$.
+\end{proof}
+
+\paragraph{Problem 8.} (p. 134, \#14 (both parts)) For each part, show that $[f(x)]$ is a unit and find its inverse. [\emph{Hint}: Bezout's identity]
+\begin{enumerate}
+    \item[(a)] $[f(x)] = [2x-3] \in \mathbb Q[x] / \langle x^2 - 2\rangle$. TODO TODO
+    \item[(b)] $[f(x)] = [x^2 + x + 1] \in \mathbb Z_3[x] / \langle x^2 + 1 \rangle$. TODO TODO
+\end{enumerate}
+
+\paragraph{Problem 9.} (p. 138, \#2(b)) The ring $\mathbb Q[\sqrt{2}]$ is isomorphic to $\mathbb Q[x] / \langle x^2 - 2 \rangle$.
+
+\begin{proof}
+    Consider the homomorphism $\varphi : \mathbb Q[x] / \langle x^2 - 2 \rangle \to \mathbb Q[\sqrt{2}]$ given by $f \mapsto f(\sqrt{2})$. TODO TODO
+\end{proof}
+
+\paragraph{Problem 10.} (p. 139, \#7) Let $f(x) \in F[x]$, and let $n = \deg(f)$. There exists a field extension $E \supseteq F$ such that $f(x) = c_0 (x - c_1)\cdots(x-c_n)$ for some (not necessarily distinct) $c_i \in E$. That is, $E$ contains all roots of $f(x)$.
+\begin{proof} 
+    Let $f(x) \in F[x]$ be any polynomial, and uniquely factorize $f = f_1 \cdots f_s$ as a product of irreducibles. Note that if every $f_i$ in the factorization can be factorized completely, then $f$ itself can also be factorized completely by taking the product of the factorizations for each $f_i$. Thus, it suffices to show this result for irreducible polynomials.
+
+    We can describe an algorithm for constructing such a field extension $E \supseteq F$. Given a list $L=[f_1, \dots, f_s]$ of irreducible polynomials in $F[x]$, our algorithm will produce a field extension $E \supseteq F$ such that every $f_i$ can be factored completely. 
+
+    \begin{enumerate}
+        \item Remove every $f_i$ that is linear or constant from the list $L$. If our list is empty, we terminate and return $F$.
+        \item Let $f_i$ be the first polynomial in the list that is not linear or constant, and consider $E = F[x] / \langle f_i \rangle$. Then, since $F$ is a subfield of $E$, we can consider $f_j \in E[x]$ for any $j$ via the standard inclusion map. Additionally, let $\alpha = [x] \in E$, and note that clearly $f_i(\alpha) = 0$, so $x-\alpha \mid f_i$. Remove $f_i$ from our list $L$, and uniquely factorize $f_i / (x-\alpha) = g_1\cdots g_t$ as a product of irreducibles. Append these $g_i$s to the list $L$, update $F \leftarrow E$, and repeat.
+    \end{enumerate}
+    This algorithm is guaranteed to terminate as the total degree of polynomials in our list, $\sum\limits_{i=1}^s \deg(f_i)$, is strictly decreasing at each step. (TODO: Additional comments about correctness?)
+\end{proof}
+
+\paragraph{Problem 11.} (p. 139, \#8) If $p(x)$ is an irreducible quadratic polynomial in $F[x]$, then $F[x] / \langle p(x) \rangle$ contains all the roots of $p(x)$.
+
+\begin{proof}
+    Let $R = F[x] / \langle p(x) \rangle$, and consider the homomorphism $\varphi : R \to R$ given by $a + bx \mapsto a - bx$. This is well-defined because every equivalence class has a unique canonical representative with degree at most $1$.  TODO: Show homomorphism. 
+
+    The $F \subseteq R$ is fixed by $\varphi$, yada yada yada, TODO TODO.
+\end{proof}
+
+\end{document}

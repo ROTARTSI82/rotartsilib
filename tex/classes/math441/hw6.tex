@@ -7,6 +7,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \usepackage{hyperref}
 \usepackage{multicol}
+\usepackage{quiver}
 
 \begin{document}
 
@@ -14,7 +15,105 @@
     Grant Yang \hspace{1em} AU26
  \end{center}
 
-\paragraph{Problem 1.} 
+\paragraph{Problem 1.} Let $X = \{(x,0) \in \mathbb R^2\}\cup \{(x,1)\in\mathbb R^2\}$ with the subspace topology from $\mathbb R^2$. Define an equivalence relation on $X$ by declaring $(x,0)\sim (x,1)\iff x\neq 0$. The quotient space $X/{\sim}$ is not Hausdorff.
+
+% https://q.uiver.app/#q=WzAsMyxbMCwwLCJcXG1hdGhiYiBSXjIiXSxbMSwwLCJYIl0sWzIsMCwiWC97XFxzaW19Il0sWzEsMCwiXFxpb3RhIiwyLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJib3R0b20ifX19XSxbMSwyLCJxIl1d
+\[\begin{tikzcd}
+	{\mathbb R^2} & X & {X/{\sim}}
+	\arrow["\iota"', hook', from=1-2, to=1-1]
+	\arrow["q", from=1-2, to=1-3]
+\end{tikzcd}\]
+
+\begin{proof}
+    Consider $a = [(0, 0)]$ and $b = [{(0, 1)}]$ in $X /{\sim}$, and note that these are distinct elements since they are not equivalent under $\sim$. Let $U \ni a$ and $V \ni b$ be any open sets in $X / {\sim}$. By the continuity of the quotient map, the sets $q^{-1}(U), q^{-1}(V) \subseteq X$ are open in the subspace topology. Since every open set in $X$ is the intersection of $X$ with some open set in $\mathbb R^2$, let $S,T\subseteq \mathbb R^2$ be the open sets such that $S \cap X = q^{-1}(U)$ and $T \cap X = q^{-1}(V)$. Then, we must have that $(0, 0) \in S$ and $(0, 1) \in T$.
+    
+    Let $\varepsilon_S > 0$ be such that $B((0,0), \varepsilon_S) \subseteq S$, and similarly let $\varepsilon_T > 0$ be such that $B((0, 1), \varepsilon_T) \subseteq T$. Take $\varepsilon = \min(\varepsilon_S, \varepsilon_T) / 2$, and note that clearly $(\varepsilon, 0) \in S \cap X = q^{-1}(U)$ and similarly $( \varepsilon, 1) \in T \cap X = q^{-1}(V)$. However, $(\varepsilon, 0) \sim (\varepsilon, 1)$, implying that we have $[(\varepsilon, 0)] \in q(q^{-1}(U)) \cap q(q^{-1}(V))$. Since $q(q^{-1}(A)) = A$ for all $A$ by the simple property of the image of a preimage for surjective $q$, we must have that $U \cap V \neq \varnothing$. 
+\end{proof}
+
+\newpage{}
+\paragraph{Problem 2.} Let $S^1 = \{z\in \mathbb C : |z| = 1\}$ be the unit circle with subspace topology induced from the usual topology on $\mathbb C$. Let $\sim$ be an equivalence relation on $\mathbb R$ given by $x\sim y \iff x - y \in \mathbb Z$. Then $S^1$ is homeomorphic to $\mathbb R/{\sim}$ with the quotient topology.
+
+\begin{proof}
+    Define $f : \mathbb R \to \mathbb C$ by $f(t) = e^{2\pi i t}$, and note that this map is continuous and has a period of $1$, so $t \sim u \iff f(t) = f(u)$. Additionally, $\mathrm{im}(f) = S^1$, so by the universal properties of subspaces and quotients, choose the unique continuous $f^\ast$ and $\tilde{f}$ such that the following diagram commutes:
+% https://q.uiver.app/#q=WzAsNixbMSwwLCJcXG1hdGhiYiBSIl0sWzEsMiwiXFxtYXRoYmIgQyJdLFszLDIsIlNeMSJdLFszLDAsIlxcbWF0aGJiIFIgLyB7XFxzaW19Il0sWzAsMCwidCJdLFswLDIsImVeezJcXHBpIGkgdH0iXSxbMCwxLCJmIiwyXSxbNCw1LCIiLDIseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV0sWzAsMywicSJdLFszLDIsIlxcdGlsZGV7Zn0iXSxbMiwxLCJcXGlvdGEiLDAseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6ImJvdHRvbSJ9fX1dLFszLDEsImZeXFxhc3QiLDJdXQ==
+\[\begin{tikzcd}
+	t & {\mathbb R} && {\mathbb R / {\sim}} \\
+	\\
+	{e^{2\pi i t}} & {\mathbb C} && {S^1}
+	\arrow[maps to, from=1-1, to=3-1]
+	\arrow["q", from=1-2, to=1-4]
+	\arrow["f"', from=1-2, to=3-2]
+	\arrow["{\tilde{f}}"', from=1-4, to=3-2]
+	\arrow["{f^\ast}", from=1-4, to=3-4]
+	\arrow["\iota", hook', from=3-4, to=3-2]
+\end{tikzcd}\]
+
+We can show that $f^\ast$ is bijective. From the diagram, we see that $f(\mathbb R) \subseteq \iota(f^\ast(\mathbb R / {\sim}))$. Since the inclusion map $\iota$ is injective, we have $\iota^{-1}(f(\mathbb R)) = S^1 \subseteq f^\ast(\mathbb R / {\sim})$ by the left-inverse. Thus, $f^\ast$ is surjective. Additionally, assume for contradiction that $f^\ast$ was not injective. Note that the quotient map $q$ is surjective, so let $t, u \in \mathbb R$ be such that $q(t)\neq q(u)$ but $f^\ast(q(t)) = f^\ast(q(u))$. Then, $\iota(f^\ast(q(t))) = \iota(f^\ast(q(u)))$, and from the diagram this means that $f(t) = f(u)$. By the ($\iff$) property of $f$, this implies that $t \sim u$, contradicting the fact that $q(t) \neq q(u)$. 
+
+Now, it suffices to show that $(f^\ast)^{-1}$ is continuous. Let $U_{\sim} \subseteq \mathbb R / {\sim}$ be any open set, and let $U = q^{-1}(U_{\sim})$. By chasing the diagram, we get $\iota(f^\ast(q(U))) = f(U)$, and again by the injectivity of $\iota$ we have $f^\ast(q(U)) = \iota^{-1}(f(U))$. Note that as the image of a surjective preimage, $q(U) = U_{\sim}$, and so $f^\ast(U_{\sim}) = \iota^{-1}(f(U))$. We wish to show that $\iota^{-1}(f(U))$ is open, and it suffices to show that $\iota^{-1}(f(B(p, \varepsilon_0)))$ is open for all open balls $B(p, \varepsilon_0) \subseteq \mathbb R$. This is obviously an open set, come on look at it. Pick any $\theta \in B(p, \varepsilon_0)$, and choose $0 < \varepsilon < \pi$ such that $B(\theta, \varepsilon) \subseteq B(p, \varepsilon_0)$.
+We wish to show that there exists an open ball around every point $f(\theta)$ in the preimage, so let $x \in B(f(\theta), \sqrt{2 - 2\cos(\varepsilon)}) \subseteq S^1$. Since $\mathrm{im}(f) = S^1$ and it has a period of $1$, choose some $\phi$ such that $x = f(\phi)$ and $|\phi - \theta| \le \frac{1}{2}$. Let $\Delta = 2\pi |\phi - \theta| \le \pi$, and we can calculate that \begin{align*}d(f(\theta), f(\phi)) &= |e^{2\pi i \theta} - e^{2\pi i \phi}| = |e^{2\pi i \theta}| \cdot \left|1 - e^{2\pi i |\phi - \theta|}\right| \\ &= \sqrt{(1 - \cos(\Delta))^2 + \sin^2(\Delta)} \\ &= \sqrt{2 -2\cos(\Delta)} < \sqrt{2 - 2\cos(\varepsilon)}.
+\end{align*}
+
+Since $\sqrt{2-2\cos(\Delta)}$ is monotonic on the range $0 \le \Delta \le \pi$ (and $\varepsilon$ also falls into this range), this implies that $\Delta \le \varepsilon$ so $|\phi - \theta| \le \frac{\varepsilon}{2\pi} < \varepsilon$ and $f(\phi) \in f(B(\theta, \varepsilon))$. Thus, $B(f(\theta), \sqrt{2 - 2\cos(\varepsilon)}) \subseteq \iota^{-1}(f(B(p, \varepsilon_0)))$ for all $\theta \in B(p, \varepsilon_0)$, and $\iota^{-1}(f(B(p, \varepsilon_0)))$ is open.
+\end{proof}
+
+\newpage{}
+\paragraph{Problem 3.} Consider the 2-torus $\mathbb T^2 = \mathbb R^2 / {\sim}$, where $\sim$ is given by $(x_1, y_1) \sim (x_2, y_2) \iff x_1-x_2, y_1-y_2 \in \mathbb Z$. The space $\mathbb T^2$ is a metric space, as we can construct a metric $d$ that induces the quotient topology.
+
+\begin{proof}
+    On $\mathbb R^2 / {\sim}$ define a metric by \[d(x, y) = \inf\limits_{\substack{a \in q^{-1}(\{x\}) \\ b \in q^{-1}(\{y\})}} d_\text{Eucl}(a, b).\]
+    By this definition, $d$ will be symmetric, and $d(x,x) = 0$. Also note that since both the Euclidean metric and the fibers of the quotient are (integer) translation-invariant, for any arbitrary choice of $a_0 \in q^{-1}(\{x\})$ and $b_0 \in q^{-1}(\{y\})$ we will have
+    \[d(x, y) = \inf_{b \in q^{-1}(\{y\})} d_\text{Eucl}(a_0, b) = \inf_{a \in q^{-1}(\{x\})} d_\text{Eucl}(a, b_0).\] 
+    Additionally, note that the infimum must always be achieved since for arbitrary choices of $a_0$ and $b_0$ the sets \[A = \{a \in q^{-1}(\{x\}) : d_\text{Eucl}(a, b_0) < \varepsilon \} \quad \text{and} \quad B = \{ b \in q^{-1}(\{y\}) : d_\text{Eucl}(a_0, b) < \varepsilon \}\] will always be finite for all $\varepsilon$. They will also be nonempty for large enough $\varepsilon$.
+    
+    It follows then that $d$ will obey the triangle inequality. Let $x,y,z \in \mathbb R^2/{\sim}$, and choose any $b \in q^{-1}(\{y\})$. Then choose $a$ such that $d(x, y) = d_\text{Eucl}(a, b)$ and $c$ such that $d(y, z) = d_\text{Eucl}(b, c)$. As expected, we have that
+    \[d(x,z) \le d_\text{Eucl}(a,c) \le d_\text{Eucl}(a, b) + d_\text{Eucl}(b,c) = d(x, y) + d(y, z). \]
+    
+    We can also show that $d(x, y) = 0$ implies that $x = y$. Choose the $a \in q^{-1}(\{x\})$ and $b \in q^{-1}(\{y\})$ that achieves the infimum, and note that $d_\text{Eucl}(a,b) = 0$ implies that $a = b$. Then, $x = q(a) = q(b) = y$ as desired.
+
+    \vspace{0.5em}
+    We can show that every open ball is open in the quotient topology. Let $p \in \mathbb R^2 / {\sim}$ and $\varepsilon > 0$, and consider the open ball $B(p, \varepsilon)$. Let $x \in q^{-1}(B(p, \varepsilon))$, and consider any $y \in B(x, \varepsilon - d(p, q(x)))$. Then we can compute that \[d(q(y), q(x)) \le d_\text{Eucl}(x, y) < \varepsilon - d(p, q(x)),\] so by the triangle inequality we get 
+    $d(q(y), p) \le d(p, q(x)) + d(q(x), q(y)) < \varepsilon$. Thus, we get $q(y) \in B(p, \varepsilon)$, and $B(x, \varepsilon - d(p, q(x))) \subseteq q^{-1}(B(p, \varepsilon))$ for any $x \in q^{-1}(B(p, \varepsilon))$. $B(p, \varepsilon)$ is open in the quotient topology.
+
+    \vspace{0.5em}
+    Finally, we show that every open set in the quotient topology is a union of open balls. Consider any $U \subseteq \mathbb R^2 / {\sim}$ such that $q^{-1}(U)$ is open in $\mathbb R^2$. Take any $p \in U$, and choose any $\bar{p} \in q^{-1}(\{p\})$. Choose $\varepsilon > 0$ such that $B(\bar{p}, \varepsilon) \subseteq q^{-1}(U)$, and consider the open ball $B(p, \varepsilon)$. Let $x \in B(p, \varepsilon)$, and choose some $\bar{x} \in q^{-1}(\{x\})$ such that the infimum is achieved in $d_\text{Eucl}(\bar{x}, \bar{p}) = d(x, p) < \varepsilon$. Then, $\bar{x} \in B(\bar{p}, \varepsilon)$, so $x \in q(B(\bar{p}, \varepsilon)) \subseteq U$. Thus, $B(p, \varepsilon) \subseteq U$ as desired, and $U$ is a union of open balls.
+    % \vspace{1em}
+    % We can show that for all $p \in \mathbb R^2$ and $\varepsilon > 0$, we have $q(B(p, \varepsilon)) = B(q(p), \varepsilon)$. 
+    % \begin{enumerate}
+    % \item[] ($\subseteq$) Let $x \in q(B(p, \varepsilon))$, and by definition note that there must exist some $\bar{x} \in q^{-1}(\{x\})$ such that $\bar{x} \in B(p, \varepsilon)$. Then, we can compute that $d(x, q(p)) \le d_\text{Eucl}(p, \bar{x}) < \varepsilon$, so $x \in B(q(p),\varepsilon)$ as desired.
+    % \item[] ($\supseteq$) Let $x \in B(q(p), \varepsilon)$, and choose the $(\bar{x}, \bar{p})$ that achieves the minimum for the infimum in $d(x, q(p))$. uhh
+    % \end{enumerate}
+    % Wait does this even help what we need to show??
+    % WTS $B(q(p), \varepsilon)$ is always open. And that every open set can be written as a union of those balls.
+\end{proof}
+
+\newpage{}
+\paragraph{Problem 4.} Let $\sim$ be an equivalence relation on $\mathbb R^2$ given by \[(x_0, y_0) \sim (x_1, y_1) \iff x_0^2 + y_0^2 = x_1^2 + y_1^2.\]
+Then $\mathbb R^2 / {\sim}$ is homeomorphic to $[0, \infty) \subseteq \mathbb R$ with the subspace topology.
+\begin{proof}
+    Define $f : \mathbb R^2 \to \mathbb R$ by $(x, y) \mapsto x^2 + y^2$. This is a polynomial in the continuous projection functions $\pi_1 : \mathbb R^2 \to \mathbb R$ and $\pi_2 : \mathbb R^2 \to \mathbb R$, so it itself is continuous.
+
+    Additionally, $f$ is constant on the fibers of $q$, so by the universal property of the quotient, there exists a unique continuous $\tilde{f} : \mathbb R^2 / {\sim} \to \mathbb R$ that makes the triangle commute. Then, $\mathrm{im}(\tilde{f}) = [0, \infty)$, so by the universal property of the subspace we get a unique continuous $f^\ast : \mathbb R^2 / {\sim} \to [0, \infty)$ such that the following diagram commutes in $\mathbf{Top}$:
+
+% https://q.uiver.app/#q=WzAsNixbMSwwLCJcXG1hdGhiYiBSXjIiXSxbMSwyLCJcXG1hdGhiYiBSIl0sWzMsMCwiXFxtYXRoYmIgUl4yL3tcXHNpbX0iXSxbMywyLCJbMCxcXGluZnR5KSJdLFswLDAsIih4LHkpIl0sWzAsMiwieF4yK3leMiJdLFswLDEsImYiXSxbMCwyLCJxIiwyXSxbMiwxLCJcXGJhcntmfSIsMl0sWzMsMSwiXFxpb3RhIiwyLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJib3R0b20ifX19XSxbMiwzLCJcXHRpbGRle2Z9IiwyXSxbNCw1LCIiLDIseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV1d
+\[\begin{tikzcd}
+	{(x,y)} & {\mathbb R^2} && {\mathbb R^2/{\sim}} \\
+	\\
+	{x^2+y^2} & {\mathbb R} && {[0,\infty)}
+	\arrow[maps to, from=1-1, to=3-1]
+	\arrow["q"', from=1-2, to=1-4]
+	\arrow["f", from=1-2, to=3-2]
+	\arrow["{\tilde{f}}"', from=1-4, to=3-2]
+	\arrow["{f^\ast}"', from=1-4, to=3-4]
+	\arrow["\iota"', hook', from=3-4, to=3-2]
+\end{tikzcd}\]
+
+
+This is exactly the same diagram as \textbf{Problem 2}, and we again have the necessary conditions that $f(\mathbb R^2)= [0, \infty)$ and \[(x_0, y_0) \sim (x_1, y_1) \iff f((x_0, y_0)) = f((x_1, y_1)).\] Thus, by the same argument, $f^\ast$ is bijective.
+
+\vspace{0.5em}
+Finally, we wish to show the continuity of $(f^\ast)^{-1}$. We can give $(f^\ast)^{-1}$ explicitly as $r \mapsto [(\sqrt{r}, 0)]$, in fact we can write $(f^\ast)^{-1} = q \circ \langle g, 0\rangle$ where $g : [0, \infty) \to \mathbb R$ is given by $r \mapsto \sqrt{r}$. Indeed, this formulation obeys $f^\ast \circ (f^\ast)^{-1} = \mathrm{id}_{[0,\infty)}$ and $(f^\ast)^{-1}\circ f^\ast = \mathrm{id}_{\mathbb R^2 / {\sim}}$. Here, $\langle g, 0 \rangle : [0, \infty) \to \mathbb R^2$ is the unique continuous morphism making the product diagram commute, which exists by the universal property. It suffices to show the continuity of $g$. Consider any nonempty open ball $(a, b) \subseteq \mathbb R$, and note for $a < b \le 0$ we get $g^{-1}((a,b)) = \varnothing$, which is open. Alternatively if $0 \le a < b$, then clearly $g^{-1}((a, b)) = (a^2, b^2)$, which is open. Finally if $a < 0 < b$ we get $g^{-1}((a, b)) = [0, b^2) = (-1, b^2) \cap [0, \infty)$, which is open.
+\end{proof}
 
 \end{document}
 
