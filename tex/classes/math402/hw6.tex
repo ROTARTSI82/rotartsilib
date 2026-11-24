@@ -28,9 +28,9 @@
         &= \left(x + \sqrt{\sqrt{2}}\right)\left(x-\sqrt{\sqrt{2}}\right)\left(x + i\sqrt{\sqrt{2}}\right)\left(x - i\sqrt{\sqrt{2}}\right) \in \mathbb C[x].
     \end{aligned}$
     \item[(b)] $\begin{aligned}[t]
-        x^3 + 1 &= (x-1)(x^2 + x+1) \in \mathbb Q[x] \\
-        &= (x-1)(x^2 + x + 1) \in \mathbb R[x] \\
-        &= (x-1)\left(x+\tfrac{1}{2}(1 + i\sqrt{3})\right)\left(x+\tfrac{1}{2}(1 - i\sqrt{3})\right) \in \mathbb C[x].
+        x^3 + 1 &= (x+1)(x^2 - x+ 1) \in \mathbb Q[x] \qquad (\text{negative discriminant}) \\
+        &= (x+1)(x^2 - x + 1) \in \mathbb R[x] \\
+        &= (x+1)\left(x - \tfrac{1}{2} + \tfrac{\sqrt{3}}{2} i \right)\left(x - \tfrac{1}{2} - \tfrac{\sqrt{3}}{2} i \right) \in \mathbb C[x].
     \end{aligned}$
     \item[(c)] $\begin{aligned}[t]
         x^3 - x^2 - 5x + 5 &= (x-1)(x^2 - 5) \in \mathbb Q[x] \\
@@ -42,13 +42,25 @@
 \paragraph{Problem 2.} (p. 123, \#5) A polynomial of odd degree in $\mathbb R[x]$ with no multiple roots has an odd number of real roots.
 
 \begin{proof}
-    Let $f$ be any polynomial of odd degree, and consider the unique factorization of $f$ into irreducibles. Over $\mathbb R[x]$, the only irreducible polynomials are linear and quadratic. Assume that $f$ can be written as a product of $k$ linear terms and $\ell$ quadratic terms, and note that $f$ will have exactly $k$ distinct real roots. However, $\deg(f) = 2\ell + k$, so $k$ must be odd.
+    Let $f$ be any polynomial of odd degree, and consider the unique factorization of $f$ into irreducibles. Over $\mathbb R[x]$, the only irreducible polynomials are linear and quadratic. Assume that $f$ can be written as a product of $k$ linear terms and $\ell$ quadratic terms. Because irreducible quadratic real polynomials have no roots and there are no duplicate roots, $f$ will have exactly $k$ distinct real roots. However, $\deg(f) = 2\ell + k$, so $k$ must be odd.
 \end{proof}
 
 \paragraph{Problem 3.} (p. 129, \#1 (b,c)) Let $f(x), g(x), p(x) \in \mathbb F[x]$, with $p(x) \neq 0$. Determine if $f(x) \equiv g(x) \pmod{p(x)}$.
 \begin{enumerate}
-\item[(b)] $f(x) = x^4 + x^2 + x + 1$; $g(x) = x^4 + x^3 + x^2 + 1$; and $p(x) = x^2 + x$ over $\mathbb F = \mathbb Z_2$. TODO TODO
-\item[(c)] $f(x) = 3x^5 + 4x^4 + 5x^3 - 6 x^2 + 5x - 7$; $g(x) = 2x^5 + 6x^4 + x^3 + 2x^2 + 2x - 5$; and $p(x) = x^3 - x^2 + x - 1$ over $\mathbb F = \mathbb R$. TODO TODO
+\item[(b)] $f(x) = x^4 + x^2 + x + 1$; $g(x) = x^4 + x^3 + x^2 + 1$; and $p(x) = x^2 + x$ over $\mathbb F = \mathbb Z_2$. We can simplify both polynomials by applying $x^2 \equiv x$. {
+
+    $f(x) = x^2 + x + x + 1 = x + 1$, and $g(x) = x^2 + x \cdot x + x + 1 = x + 1$. Thus, $f \equiv g$.
+} 
+\item[(c)] $f(x) = 3x^5 + 4x^4 + 5x^3 - 6 x^2 + 5x - 7$; $g(x) = 2x^5 + 6x^4 + x^3 + 2x^2 + 2x - 5$; and $p(x) = x^3 - x^2 + x - 1$ over $\mathbb F = \mathbb R$. See next page. {
+
+    We can apply $x^3 \equiv x^2 - x + 1$. This yields \begin{align*}
+    f(x) &= 3x^2 (x^2 - x + 1) + 4x (x^2 - x + 1) + 5(x^2 - x + 1) - 6x^2 + 5x - 7 \\
+    &= 3x^4 - 3x^3 + 3x^2 + 4x^3 - 4x^2 + 4x + 5x^2 - 5x + 5 - 6x^2 + 5x - 7 \\ &= 3x (x^2 - x + 1) + (x^2 - x + 1) -2x^2 + 4x - 2 \\ &= 3 (x^2 - x + 1) - 3x^2 + 3x - x^2 + 3x - 1 = \boxed{2 - x^2 + 3x}.\\
+    g(x) &= 2x^2 (x^2 - x + 1) + 6x (x^2 - x + 1) + (x^2 - x + 1) + 2x^2 + 2x - 5 \\ &= 2x (x^2 - x + 1) - 2 (x^2 - x + 1) + 2x^2 + 6 (x^2 - x + 1) - 6x^2 + 6x + 3x^2 + x - 4 \\ &= 2(x^2 - x + 1) - 2x^2 + 2x + 3x^2 +3x = \boxed{3x^2 + 3x + 2}.
+    \end{align*}
+
+    Thus, $f \not\equiv g$.
+}
 \end{enumerate}
 
 \paragraph{Problem 4.} (p. 129, \#3) There are 8 distinct congruence classes in $\mathbb Z_2[x] / \langle x^3 + x + 1 \rangle$.
@@ -63,7 +75,7 @@
     \task[8)] $x^2 + 1$
 \end{tasks}
 
-\paragraph{Problem 5.} (p. 134, \#2) Multiplication and addition tables for $\mathbb Z_3 / \langle x^2 + 1 \rangle$. This is a finite field.
+\paragraph{Problem 5.} (p. 134, \#2) Multiplication and addition tables for $\mathbb Z_3[x] / \langle x^2 + 1 \rangle$. This is a finite field.
 
 \begin{table}[H]
     \centering
@@ -75,14 +87,14 @@ $\mathbf{1+x}$  & $0$          & $1+x$        & $2x$           & $1+2x$        &
 $\mathbf{2x}$   & $0$          & $2x$         & $1+2x$         & $2$           & $2+2x$          & $x$          & $2+x$           & $1$          & $1+x$\\\hline
 $\mathbf{1+2x}$ & $0$          & $1+2x$       & $2$            & $2+2x$        & $x$             & $2+x$        & $1$             & $1+x$        & $2x$\\\hline
 $\mathbf{2}$    & $0$          & $2$          & $2+2x$         & $x$           & $2+x$           & $1$          & $1+x$           & $2x$         & $1+2x$\\\hline
-$\mathbf{2+2x}$ & $0$          & $2+2x$       & $x$            & $2+x$         & $1$             & $1+x$        & $x$             & $1+2x$       & $2$\\\hline
+$\mathbf{2+2x}$ & $0$          & $2+2x$       & $x$            & $2+x$         & $1$             & $1+x$        & $2x$            & $1+2x$       & $2$\\\hline
 $\mathbf{x}$    & $0$          & $x$          & $2+x$          & $1$           & $1+x$           & $2x$         & $1+2x$          & $2$          & $2+2x$\\\hline
 $\mathbf{2+x}$  & $0$          & $2+x$        & $1$            & $1+x$         & $2x$            & $1+2x$       & $2$             & $2+2x$       & $x$\\\hline
 \end{tabular}
 
 \vspace{0.5em}
 \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
-\hline$\times$  & $\mathbf{0}$ & $\mathbf{1}$ & $\mathbf{1+x}$ & $\mathbf{2x}$ & $\mathbf{1+2x}$ & $\mathbf{2}$ & $\mathbf{2+2x}$ & $\mathbf{x}$ & $\mathbf{2+x}$\\\hline
+\hline$+$  & $\mathbf{0}$ & $\mathbf{1}$ & $\mathbf{1+x}$ & $\mathbf{2x}$ & $\mathbf{1+2x}$ & $\mathbf{2}$ & $\mathbf{2+2x}$ & $\mathbf{x}$ & $\mathbf{2+x}$\\\hline
 $\mathbf{0}$    & $0$          & $1$          & $1+x$          & $2x$          & $1+2x$          & $2$          & $2+2x$          & $x$          & $2+x$\\\hline
 $\mathbf{1}$    & $1$          & $2$          & $2+x$          & $1+2x$        & $2+2x$          & $0$          & $2x$            & $1+x$        & $x$\\\hline
 $\mathbf{1+x}$  & $1+x$        & $2+x$        & $2+2x$         & $1$           & $2$             & $x$          & $0$             & $1+2x$       & $2x$\\\hline
@@ -96,7 +108,7 @@ $\mathbf{2+x}$  & $2+x$        & $x$          & $2x$           & $2$           &
 
 \end{table}
 
-\paragraph{Problem 6.} (p. 134, \#6) In $\mathbb Q[x] / \langle x^2 - 2 \rangle$, every element is in the equivalence class $[r x + s]$ for some $r, s \in \mathbb Q$. This is because all remainders upon division by $x^2 - 2$ have degree $< 3$. Then, since $x^2 \equiv 2$, we get
+\paragraph{Problem 6.} (p. 134, \#6) In $\mathbb Q[x] / \langle x^2 - 2 \rangle$, every element is of the form $[r x + s]$ for some $r, s \in \mathbb Q$. This is because all remainders upon division by $x^2 - 2$ have degree $< 2$. Then, since $x^2 \equiv 2$, we get
 \begin{align*} 
     [a x + b][c x + d] &= [(ad + bc) x + (bd + 2ac)] \\ 
     [a x + b] + [c x + d] &= [(a + c) x + (b + d)]
@@ -105,40 +117,52 @@ $\mathbf{2+x}$  & $2+x$        & $x$          & $2x$           & $2$           &
 \paragraph{Problem 7.} (p. 134, \#11) $\mathbb Q[x] / \langle x^2 \rangle$ is not a field.
 
 \begin{proof}
-    Clearly, the equivalence class $[x]$ is a zero divisor as $[x]\cdot [x] = 0$ but $[x] \neq 0$.
+    Clearly, the equivalence class $[x]$ is a zero divisor as $[x]\cdot [x] = 0$ but $[x] \neq 0$, as $x$ has nonzero remainder upon division by $x^2$. Thus, $\mathbb Q[x] / \langle x^2 \rangle$ is not an integral domain and thus not a field.
 \end{proof}
 
 \paragraph{Problem 8.} (p. 134, \#14 (both parts)) For each part, show that $[f(x)]$ is a unit and find its inverse. [\emph{Hint}: Bezout's identity]
 \begin{enumerate}
-    \item[(a)] $[f(x)] = [2x-3] \in \mathbb Q[x] / \langle x^2 - 2\rangle$. TODO TODO
-    \item[(b)] $[f(x)] = [x^2 + x + 1] \in \mathbb Z_3[x] / \langle x^2 + 1 \rangle$. TODO TODO
+    \item[(a)] $[f(x)] = [2x-3] \in \mathbb Q[x] / \langle x^2 - 2\rangle$. We can compute the inverse using the extended Euclidean algorithm. {
+        \begin{enumerate}
+            \item[1.] $0 \equiv x^2 - 2 = (\tfrac{1}{2}x) (2x - 3) + (\tfrac{3}{2}x - 2)$.
+            \item[2.] $\frac{3}{2} x - 2 = \frac{3}{4} (2x - 3) + \frac{1}{4}$.
+        \end{enumerate}
+        Then $\frac{1}{4} \equiv (-\frac{1}{2}x-\frac{3}{4})f(x)$, so the inverse of $f(x)$ is $-2x - 3$ in $\mathbb Q[x] / \langle x^2 - 2 \rangle$.
+    }
+    \item[(b)] $[f(x)] = [x^2 + x + 1] \in \mathbb Z_3[x] / \langle x^2 + 1 \rangle$. 
+    Note that $x^2 + x + 1 \equiv x$ since $x^2 \equiv -1$. Then, $1 \equiv (x^2 + 1) + (-x) f(x)$, so $[f(x)][-x] = [-x][f(x)] = 1$ and $f(x)$ is a unit in $\mathbb Z_3[x] / \langle x^2 + 1 \rangle$.
 \end{enumerate}
 
 \paragraph{Problem 9.} (p. 138, \#2(b)) The ring $\mathbb Q[\sqrt{2}]$ is isomorphic to $\mathbb Q[x] / \langle x^2 - 2 \rangle$.
 
 \begin{proof}
-    Consider the homomorphism $\varphi : \mathbb Q[x] / \langle x^2 - 2 \rangle \to \mathbb Q[\sqrt{2}]$ given by $f \mapsto f(\sqrt{2})$. TODO TODO
+    Define $\tilde{\varphi} : \mathbb Q[x] \to \mathbb Q[\sqrt{2}]$ by $f \mapsto f(\sqrt{2})$, where we consider $\mathbb Q[\sqrt{2}]$ to be a $\mathbb Q$-algebra. Note that this is a ring hom as $(f + g)(\sqrt{2}) = f(\sqrt{2}) + g(\sqrt{2})$ and similarly $(fg)(\sqrt{2}) = f(\sqrt{2})g(\sqrt{2})$. Clearly, this map is surjective as for any $a + b \sqrt{2} \in \mathbb Q[\sqrt{2}]$, we have $a + bx \in \mathbb Q[x]$ such that $\tilde{\varphi}(a + bx) = a + b \sqrt{2}$. This problem is just first isomorphism theorem and showing that $\ker(\tilde \varphi) = \langle x^2 - 2\rangle$.
+
+    (spiritually $\supseteq$) Note that clearly $x^2 - 2 \in \ker(\tilde \varphi)$, and so we can show that $\tilde \varphi$ is constant on the fibers of the quotient map $\pi : \mathbb Q[x] \to \mathbb Q[x] / \langle x^2 - 2 \rangle$. For any $f, g \in \mathbb Q[x]$ such that $f - g \in \langle x^2 - 2 \rangle \subseteq \ker(\tilde \varphi)$, we get that $\tilde \varphi(f - g) = 0$, so $\tilde \varphi(f) = \tilde \varphi(g)$. Thus, by the universal property of the quotient, $\tilde \varphi$ descends to a ring homomorphism on the quotient $\varphi : \mathbb Q[x] / \langle x^2 - 2 \rangle \to \mathbb Q[\sqrt{2}]$, with $\mathrm{im}(\varphi) = \mathrm{im}(\tilde \varphi) = \mathbb Q[\sqrt{2}]$.
+
+    (spiritually $\subseteq$) Finally, we can show that $\varphi$ is injective. Let $f, g \in \mathbb Q[x]$, and suppose that $\tilde{\varphi}(f) = \tilde{\varphi}(g)$, i.e. $f - g \in \ker(\tilde \varphi)$. Divide $f-g$ by $x^2 - 2$ by the division algorithm, and write $f - g = q \cdot (x^2 - 2) + r$ with $\deg(r) < 2$. Expanding out $(f - g)(\sqrt{2}) = 0$ immediately yields $r(\sqrt{2}) = 0$. However, $\sqrt{2} \not\in \mathbb Q$ and $r$ must be at most linear, so the only possibility is $r = 0$. Thus, $f - g \in \langle x^2 - 2\rangle$, and $f \equiv g$ in $\mathbb Q[x] / \langle x^2 - 2 \rangle$. 
 \end{proof}
+Oh we could also use irreducibility to show $\langle x^2 - 2\rangle$ is maximal and so it equals $\ker(\tilde \varphi)$?
+
 
 \paragraph{Problem 10.} (p. 139, \#7) Let $f(x) \in F[x]$, and let $n = \deg(f)$. There exists a field extension $E \supseteq F$ such that $f(x) = c_0 (x - c_1)\cdots(x-c_n)$ for some (not necessarily distinct) $c_i \in E$. That is, $E$ contains all roots of $f(x)$.
 \begin{proof} 
-    Let $f(x) \in F[x]$ be any polynomial, and uniquely factorize $f = f_1 \cdots f_s$ as a product of irreducibles. Note that if every $f_i$ in the factorization can be factorized completely, then $f$ itself can also be factorized completely by taking the product of the factorizations for each $f_i$. Thus, it suffices to show this result for irreducible polynomials.
+    Let $f(x) \in F[x]$ be any polynomial, and uniquely factorize $f = f_1 \cdots f_s$ as a product of irreducibles. Note that if every $f_i$ in the factorization can be factorized completely, then $f$ itself can also be factorized completely by taking the product of the factorizations for each $f_i$.
 
-    We can describe an algorithm for constructing such a field extension $E \supseteq F$. Given a list $L=[f_1, \dots, f_s]$ of irreducible polynomials in $F[x]$, our algorithm will produce a field extension $E \supseteq F$ such that every $f_i$ can be factored completely. 
+    We can describe an algorithm for constructing such a field extension $E \supseteq F$. Given a list $L=[f_1, \dots, f_s]$ of polynomials in $F[x]$, our algorithm will produce a field extension $E \supseteq F$ such that every $f_i$ can be factored completely. 
 
     \begin{enumerate}
+        \item For each reducible $f_i$, factorize it as a product of irreducibles $f_i = g_{i,1} \cdots g_{i,t}$. Remove every reducible $f_i$ and replace it by appending the $g_{i,j}$s to the list $L$.
         \item Remove every $f_i$ that is linear or constant from the list $L$. If our list is empty, we terminate and return $F$.
-        \item Let $f_i$ be the first polynomial in the list that is not linear or constant, and consider $E = F[x] / \langle f_i \rangle$. Then, since $F$ is a subfield of $E$, we can consider $f_j \in E[x]$ for any $j$ via the standard inclusion map. Additionally, let $\alpha = [x] \in E$, and note that clearly $f_i(\alpha) = 0$, so $x-\alpha \mid f_i$. Remove $f_i$ from our list $L$, and uniquely factorize $f_i / (x-\alpha) = g_1\cdots g_t$ as a product of irreducibles. Append these $g_i$s to the list $L$, update $F \leftarrow E$, and repeat.
+        \item Let $f_i$ be the first polynomial in the list that is not linear or constant, and consider $E = F[x] / \langle f_i \rangle$. This is a field by the irreducibility of $f_i$. Then, since $F$ is a subfield of $E$, we can consider $f_j \in E[x]$ for any $j$ via the standard inclusion map. Additionally, let $\alpha = [x] \in E$, and note that clearly $f_i(\alpha) = 0$, so $x-\alpha \mid f_i$. Remove $f_i$ from our list $L$, and uniquely factorize $f_i / (x-\alpha) = g_1\cdots g_t$ as a product of irreducibles. Append these $g_j$s to the list $L$, update $F \leftarrow E$, and repeat.
     \end{enumerate}
-    This algorithm is guaranteed to terminate as the total degree of polynomials in our list, $\sum\limits_{i=1}^s \deg(f_i)$, is strictly decreasing at each step. (TODO: Additional comments about correctness?)
+    This algorithm is guaranteed to terminate as the total degree of polynomials in our list, $\sum_{f \in L} \deg(f)$, is strictly decreasing after every loop. At each iteration we also maintain the invariant that every $f \in L_{t+1}$ factoring completely over $F_{t+1}$ implies that every polynomial $f \in L_{t}$ also factors completely over $F_{t+1}$. Thus, this algorithm succeeds.
 \end{proof}
 
 \paragraph{Problem 11.} (p. 139, \#8) If $p(x)$ is an irreducible quadratic polynomial in $F[x]$, then $F[x] / \langle p(x) \rangle$ contains all the roots of $p(x)$.
 
 \begin{proof}
-    Let $R = F[x] / \langle p(x) \rangle$, and consider the homomorphism $\varphi : R \to R$ given by $a + bx \mapsto a - bx$. This is well-defined because every equivalence class has a unique canonical representative with degree at most $1$.  TODO: Show homomorphism. 
-
-    The $F \subseteq R$ is fixed by $\varphi$, yada yada yada, TODO TODO.
+    Consider the quotient ring $R = F[x]/ \langle p(x) \rangle$, and note that it is a field by the irreducibility of $p(x)$. Also note that $F$ is a subring of $R$ corresponding to the constant polynomials. Thus, we can consider the lift $\tilde{p}(x) \in R[x]$ of $p(x)$, and clearly $\tilde{p}([x]) = [p(x)] = 0 \in R$. Let $\alpha = [x] \in R$, and by the factor theorem note that $x-\alpha \mid \tilde{p}(x)$. Since $R$ is a field, multiplication of polynomials adds degrees, and every polynomial is associate with a monic. This means there must exist a degree 1 polynomial $\gamma(x - \beta)$ such that $\tilde{p}(x) = \gamma(x - \alpha)(x - \beta)$. Thus, $R$ contains all roots of $p(x)$ as desired.
 \end{proof}
 
 \end{document}
