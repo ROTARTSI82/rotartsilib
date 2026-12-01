@@ -1,0 +1,137 @@
+
+
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb, mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage{float}
+\usepackage[hmargin=1in,vmargin=1in]{geometry}\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\usepackage{multicol}
+\usepackage{wasysym}
+\usepackage{fontawesome5}
+\usepackage{tasks}
+
+\begin{document}
+% Hungerford abstract algebra.
+\begin{center} 
+    {\large \textbf{Math 402A -- Homework 7}}
+    \smallskip \\ 
+    Grant Yang \hspace{1em} AU26
+\end{center}
+
+\paragraph{Problem 1.} (p. 149, \#11 (all parts)) Principal ideals of
+\begin{enumerate}
+\item $\mathbb Z_5$ has exactly two principal ideals:
+\begin{proof}
+    Let $n$ be any unit in $\mathbb Z_5$, and let $nm = mn = 1$. Then, clearly $1 \in \langle n \rangle$, so $\langle n \rangle = \mathbb Z_5$. As $\mathbb Z_5$ is a field, only $0$ is not a unit, so $\{0\}$ and $\mathbb Z_5 = \{0, 1, 2, 3, 4\}$ are the only possible principal ideals.
+\end{proof}
+\item $\mathbb Z_9$ has $3$ distinct principal ideals:
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $\{0\}$
+    \item $\{0, 1, 2, 3, 4, 5, 6, 7, 8\}$
+    \item $\langle 2 \rangle = \mathbb Z_9$ ($2\cdot 5 \equiv 1$)
+    \item $\{0, 3, 6\}$
+    \item $\langle 4 \rangle = \mathbb Z_9$ ($4 \cdot 7 \equiv 1$)
+    \item $\langle 5 \rangle = \mathbb Z_9$ ($5\cdot 2 \equiv 1$)
+    \item $\langle 6 \rangle = \langle 3 \rangle$ ($6 \cdot 2 \equiv 3$)
+    \item $\langle 7 \rangle = \mathbb Z_9$ ($7 \cdot 4 \equiv 1$)
+    \item $\langle 8 \rangle = \mathbb Z_9$ ($8 \equiv -1$)
+\end{enumerate}
+\end{multicols}
+\item $\mathbb Z_{12}$ has $6$ distinct principal ideals, corresponding to factors of $12$.
+\begin{multicols}{2}
+\begin{enumerate} \item $\{0\}$
+    \item $\{0, 1, 2, 3, 4, 5, 6, 7,8,9,10,11\}$
+    \item $\{0, 2, 4, 6, 8, 10\}$
+    \item $\{0, 3, 6, 9\}$
+    \item $\{0, 4, 8\}$
+    \item $\langle 5 \rangle = \mathbb Z_{12}$ ($5 \cdot 5 \equiv 1$)
+    \item $\{0, 6\}$
+    \item $\langle 7 \rangle = \mathbb Z_{12}$ ($7 \cdot 7 \equiv 1$)
+    \item $\langle 8 \rangle = \langle 4 \rangle$ ($8 \cdot 2 \equiv 4$).
+    \item $\langle 9 \rangle = \langle 3 \rangle$ ($9 \cdot 3 \equiv 3$).
+    \item $\langle 10 \rangle = \langle 2 \rangle$ ($10 \cdot 5 \equiv 2$).
+    \item $\langle 11 \rangle = \mathbb Z_{12}$ ($11 \equiv -1$).
+\end{enumerate}
+\end{multicols}
+\end{enumerate}
+
+\paragraph{Problem 2.} (p. 149, \#17 (a)) If $I, J \subseteq R$ are ideals, then $I \cap J$ is also an ideal.
+\begin{proof}
+    Note that $0 \in I$ and $0 \in J$, so $I \cap J$ is nonempty as it contains $0$. Let $a, b \in I \cap J$. Since $I$ is an ideal, $a - b \in I$, and similarly $a -b \in J$ as $J$ is an ideal. Thus, $a - b \in I \cap J$. Let $r \in R$ be any element, and since $I$ is an ideal we have $ra \in I$ and $ar \in I$ and similarly $ra \in J$ and $ar \in J$. Thus, $ar \in I \cap J$ and $ra \in I \cap J$, and $I \cap J$ is an ideal.
+\end{proof}
+\paragraph{Problem 3.} (p. 150, \#31) Let $R$ be an integral domain with identity, and let $a, b\in R$. Then $\langle a \rangle = \langle b \rangle$ if and only if $a = b u$ for some unit $u \in R^\times$. 
+\begin{proof}
+    ($\implies$) Write $a = bu$ and $b = av$ for some $u,v \in R$. Then, substituting and using commutativity, we get $a = auv$. If $a = 0$, then $b = 0$ so we are done as $a = b\cdot 1$. Otherwise, as $R$ is an integral domain with identity, multiplication cancels and $1 = uv = vu$, so $u \in R^\times$.
+
+    ($\impliedby$) Let $v$ be such that $uv = vu = 1$, and multiplying both sides of $a = bu$ by $v$ we get $av = buv = b$. For any $r \in \langle a \rangle$, there must exist some $k \in R$ such that $r = ka = kbu \in \langle b\rangle$. Similarly, for any $s \in \langle b \rangle$, there must exist some $\ell \in R$ such that $s = \ell b = \ell av \in \langle a \rangle$. Thus, $\langle a \rangle = \langle b \rangle$.
+\end{proof}
+\paragraph{Problem 4.} p. 151, \#43 (both parts) Let $J$ be the set of all polynomials with zero constant term in $\mathbb Z[x]$.
+\begin{enumerate}
+\item[(a)] $J = \langle x \rangle \subseteq \mathbb Z[x]$. \begin{proof}
+    ($\subseteq$) Let $f \in J$, and write $f = a_n x^n + \dots + a_1 x$, as the constant term is $0$. Clearly, $x \mid f$ as $f = x \cdot (a_n x^{n-1} + \dots + a_1)$. ($\supseteq$) Let $f \in \langle x \rangle$, and write $f = x\cdot g$ for some $g = a_n x^n + \dots + a_0$. Then, $f = a_n x^{n+1} + \dots + a_0 x$ has a zero constant term, so $f \in J$.
+\end{proof}
+\item[(b)] $\mathbb Z[x]/J$ contains infinitely many distinct cosets, one for each $n \in \mathbb Z$. \begin{proof}
+    For each $n \in \mathbb Z$, consider $J + n \in \mathbb Z[x] / J$. Let $f \in J + n$, and note that since all polynomials in $J$ have zero constant term, our $f$ must have constant term $n$. Thus, for any $m \neq n$, $(J + n) \cap (J + m) = \varnothing$, since polynomials with differing constant terms are never equal. We have an injection $\mathbb Z \to \mathbb Z[x] / J$, so $\mathbb Z[x] / J$ must have infinitely many distinct cosets. In fact, this map is also surjective, as any $f \in \mathbb Z[x]$ can be written as $f = g + a_0$ for $g \in J$ and $a_0 \in \mathbb Z$, so $J + f = J + a_0$.
+\end{proof}
+\end{enumerate}
+
+\paragraph{Problem 5.} Consider the ring of integers $\mathbb{Z}$.
+\begin{enumerate}
+\item[(a)] Show that for each nonnegative integer $n$, $\langle n\rangle$ is an ideal of $\mathbb{Z}$, and that all these ideals are distinct.
+    \begin{proof}
+        Let $I = \langle n \rangle = \{ k \cdot n : k \in \mathbb Z \}$, and let $a = k \cdot n$ and $b = \ell \cdot n \in I$. First, $I$ is nonempty as $n \in I$, and second it is closed under subtraction as $a - b = (k - \ell) \cdot n \in I$. Finally, it is closed under both left and right multiplication, as for any $m \in \mathbb Z$ we get $m a = a m = (m k) \cdot n \in I$. Suppose that $J = \langle m \rangle$ for some $m \neq n$. WLOG take $0 \le n < m$. If $n = 0$, then $m \in J$ but $m \not\in I = \{0\}$, so $I$ and $J$ are distinct. Otherwise, $n \in I$ but $n \not\in J$ since every nonzero integer multiple of $m$ will have greater absolute value, but $0 < n < m$.
+    \end{proof}
+\item[(b)] Prove that these are all the ideals of $\mathbb{Z}$. (Hint: Show that if $I$ is a nonzero ideal of $\mathbb{Z}$, then $I$ must contain a smallest positive integer $c$. Then show that $I=\langle c\rangle$.) {
+    \begin{proof}
+        We show that $\mathbb Z$ is a principal ideal domain as suggested. Let $I \subseteq \mathbb Z$ be any ideal, and if $I = \{0\}$ we get $I = \langle 0 \rangle$ so we are done. Otherwise, by the well-order of the naturals, choose the smallest $n$ such that $n > 0$ and $n \in I$. This $n$ must exist as $I \neq \{0\}$ so there exists some $a \in I$ such that either $a > 0$ or $-a > 0$, and $a, -a \in I$. Clearly $\langle n \rangle \subseteq I$. Let $m \in I$ be any element in the ideal. By integer division, write $m = n \cdot q + r$, where $0 \le r < n$. Since $r = m - n \cdot q \in I$, the property of $n$ implies that we must either have $r \le 0$ or $r \ge n$. The latter case is impossible by the property of $r$, so $r = 0$ and $n \mid m$ for all $m \in I$. Thus, $I \subseteq \langle n \rangle$, and in fact $I = \langle n \rangle$.
+    \end{proof}
+}
+\end{enumerate}
+\paragraph{Problem 6.} (p. 159, \#3) Let $F$ be a field and $R$ be a nonzero ring. Every surjective ring homomorphism $f : F \to R$ is an isomorphism.
+
+\begin{proof}
+    By theorem 6.11, it suffices to show that $\ker(f) \subseteq \{0\}$. Assume for contradiction that there existed some $x \neq 0$ such that $f(x) = 0$. Since $x$ is a unit, let $y$ be such that $xy = yx = 1$, so $f(xy) = f(x)f(y) = f(1)$. Since $f$ is surjective, by a previous theorem we must have that $f(1) = 1$. However, since $f(x) = 0$, this must mean that $1 = 0 \in R$, contradicting the fact that $R$ is nontrivial. For any $r \in R$, we have $r = 1\cdot r = 0$.
+\end{proof}
+
+\paragraph{Problem 7.} (p. 159, \#6) Let $\varphi : \mathbb R[x] \to \mathbb R$ be algebraic evaluation at $2$, i.e. $\varphi(f) = f(2)$. Then $\ker(\varphi) = \langle x-2 \rangle$. \begin{proof}
+    ($\supseteq$) is trivial. Let $f \in \langle x - 2 \rangle$. We have some $g \in \mathbb R[x]$ such that $f = g \cdot (x - 2)$, so $f(2) = g(2) \cdot 0 = 0$ and $f \in \ker(\varphi)$. ($\subseteq$) Let $f \in \ker(\varphi)$, and by the division algorithm find some $q, r \in \mathbb R[x]$ such that $f = q\cdot (x-2) + r$ with $\deg(r) < 1$. Since $f \in \ker(\varphi)$, we get $f(2) = q(2) \cdot 0 + r(2) = 0$, and since $r$ is a constant we get $r = 0$. Thus, $f = q \cdot (x - 2)$, and $f \in \langle x - 2 \rangle$.
+\end{proof}
+
+\paragraph{Problem 8.} (p. 160, \#11 (both parts)) Consider $\mathbb Z[\sqrt{2}]$, and define $f : \mathbb Z[\sqrt{2}]\to \mathbb Z[\sqrt{2}]$ by $f(a + b\sqrt{2}) = a - b\sqrt{2}$.
+\begin{enumerate}
+\item[(a)] $f$ is a surjective homomorphism of rings. \begin{proof}
+    Obviously. Let $q,r \in \mathbb Z[\sqrt{2}]$ and write $q = a + b \sqrt{2}$ and $r = c + d \sqrt{2}$ for $a,b,c,d \in \mathbb Z$. We can verify that
+    \begin{align*}
+        f(q + r) &= (a + c) - (b + d)\sqrt{2} = a - b\sqrt{2} + c - d \sqrt{2} = f(q) + f(r). \\
+        f(qr) &= (ac + 2bd) - (ad + bc) \sqrt{2} = (a - b \sqrt{2})(c - d \sqrt{2}) = f(q)f(r).
+    \end{align*} 
+    Additionally, $q' = a - b\sqrt{2}$ has the property that $f(q') = q$, so $f$ is surjective.
+\end{proof}
+\item[(b)] $f$ is also injective and thus an isomorphism. \begin{proof}
+    By theorem 6.11, it suffices to show that $\ker(f) \subseteq \{0\}$. Write $x \in \mathbb Z[\sqrt{2}]$ as $x = a + b \sqrt{2}$ for $a, b \in \mathbb Z$, and suppose that $f(x) = 0$. Then, $a - b \sqrt{2} = 0$, and we can show that $b = 0$. If we had that $b \neq 0$, then we can write $\sqrt{2} = \frac{a}{b}$, contradicting the fact that $\sqrt{2}$ is irrational. Thus, $b = 0$, and $a = 0$, so in fact $x = 0$ as desired.
+\end{proof}
+\end{enumerate}
+\newpage{}
+\paragraph{Problem 9.} (p. circa 160, \#17 (all parts)) Let $I, J \subseteq R$, and let $f : R \to R/I \times R/J$ be defined by $f(a) = (a + I, a + J)$.
+\begin{enumerate}
+\item[(a)] $f$ is a homomorphism of rings. \begin{proof}
+    This is true by the universal property of the product, as $f = ( \pi_{R/I}, \pi_{R/J} )$ where $\pi_{R/I} : R \to R/I$ and $\pi_{R/J} : R \to R/J$ are the surjective quotient maps. Let $a, b \in R$, and we can also compute: \begin{align*}
+        f(a + b) &= (a + b + I, a + b + J) = (a + I, a + J) + (b + I, b + J) = f(a) + f(b) \\
+        f(ab) &= (ab + I, ab + J) = (a + I, a + J)\cdot (b + I, b + J) = f(a)f(b). \qedhere\end{align*}
+\end{proof}
+\item[(b)] Sometimes $f$ is surjective (e.g. Chinese Remainder Theorem), but not always. \begin{proof}
+    Consider $R = \mathbb Z$ with $I = \langle 2\rangle$ and $J = \langle 4 \rangle$. There does not exist any $n \in R$ such that $f(n) = (1 + I, 2 + J)$. Assume for contradiction that such an $n$ existed, meaning that $2\mid n - 1$ and $4 \mid n- 2$. Since $2 \mid 4$, we get $2 \mid (n-1) - (n-2)$ and thus $2 \mid 1$, a contradiction.
+\end{proof}
+\item[(c)] $\ker(f) = I \cap J$. \begin{proof}
+    ($\subseteq$) Let $a \in R$ be such that $f(a) = 0$, meaning that $a + I = I$ and $a + J = J$. This implies that $a + 0 \in I$ and $a + 0 \in J$, so $a \in I \cap J$ as desired. ($\supseteq$) Let $a \in I \cap J$, and we can compute $f(a) = (a + I, a + J)$. Since ideals are closed under addition and subtraction, $a + I = I$ and $a + J = J$: clearly $a + I \subseteq I$, and for any $i \in I$, we have $i + (-a) \in I$ so $I \subseteq a + I$. The same holds for $J$, so $f(a) = 0$ as desired.
+\end{proof}
+\end{enumerate}
+\paragraph{Problem 10.} Is $\mathbb{Z}_5\times \mathbb{Z}_{12}$ isomorphic to $\mathbb{Z}_3\times \mathbb{Z}_{20}$? Is $\mathbb{Z}_4\times \mathbb{Z}_{35}$ isomorphic to $\mathbb{Z}_5\times \mathbb{Z}_{28}$? Justify your answers!
+
+\begin{proof}
+Yes, they are isomorphic by the Chinese Remainder Theorem. We can verify by direct computation that $\mathrm{gcd}(5,12) = 1$ and $\mathrm{gcd}(3, 20) = 1$. Then, $\mathbb Z_5 \times \mathbb Z_{12} \cong \mathbb Z_{60} \cong \mathbb Z_3 \times \mathbb Z_{20}$. Similarly, $\mathrm{gcd}(4,35) = 1$ and $\mathrm{gcd}(5, 28) = 1$, so $\mathbb Z_4 \times \mathbb Z_{35} \cong \mathbb Z_{140} \cong \mathbb Z_5 \times \mathbb Z_{28}$.
+\end{proof}
+\end{document}

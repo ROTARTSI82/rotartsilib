@@ -1,0 +1,53 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb, mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[hmargin=1in,vmargin=1in]{geometry}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{quiver}
+
+\begin{document}
+
+\begin{center} {\large \textbf{Math 441A -- Homework 7}} \smallskip \\ 
+    Grant Yang \hspace{1em} AU26
+\end{center}
+
+\paragraph{Problem 1.}
+
+\begin{enumerate}
+\item[(i)] $X = B((1, 0), 1) \cup B((-1, 0), 1) \subseteq \mathbb R^2$ is disconnected and so it is not path-connected either. It is the union of two disjoint open balls (which disconnect it).
+
+\item[(ii)] $X = B((1, 0), 1) \cup \overline{B}((-1, 0), 1) \subseteq \mathbb R^2$ is path-connected and thus also connected. Balls are path-connected, and there exists a path between the two balls by going along the interval $I = \{(x, 0) : -1 \le x \le 1\}\subseteq X$, which connects their centers.
+
+\item[(iii)] $X = \{(x, y) : x = 0 \lor y/x \in \mathbb Q\}$ is path connected and thus also connected. For any point $(x, y) \in X$, the path $\gamma : [0, 1] \to X$ given by $t \mapsto (t x, t y)$ connects $(x, y)$ to $(0, 0)$.
+
+\item[(iv)] $X = \{(x, y) : x = 0 \lor y/x \in \mathbb Q\} \setminus \{(0, 0)\}$ is not connected, so it is not path-connected either. We can disconnect $X$ along a line with irrational slope, e.g. the open sets $U = \{(x, y) \in X : y > \pi x\}$ and $V = \{(x, y) \in X : y < \pi x \}$. These sets are nonempty, disjoint, and cover $X$.
+\end{enumerate}
+
+\paragraph{Problem 2.} Let $q : X \to Y$ be a quotient map. If $q^{-1}(\{y\})$ is connected for all $y \in Y$ and $Y$ is connected, then $X$ is connected.
+
+\begin{proof}
+    Let $f : X \to \mathbb Z$ be any continuous function, where $\mathbb Z$ has the discrete topology. For all $y \in Y$, we have that $f\mid_{q^{-1}(\{y\})}$ must be constant as every $q^{-1}(\{y\})$ is connected. Since $f$ is constant on the fibers of the quotient, $f$ descends to a continuous $f^\ast : Y \to \mathbb Z$ such that $f = f^\ast \circ q$. Since $Y$ is connected, $f^\ast$ must be constant, and so $f$ must also be constant. Thus, $X$ is connected.
+\end{proof}
+
+\paragraph{Problem 3.} There does not exist any continuous injective map $\varphi : \mathbb R^2 \to \mathbb R$. 
+\begin{proof}
+    Assume for contradiction that such a $\varphi$ existed. Let $\gamma : [0, 1] \to \mathbb R^2$ be a continuous path such that $\gamma(0) = \gamma(1)$ and $\gamma \mid_{[0, 1)}$ is injective, for example $\gamma(t) = (\cos(2\pi t), \sin(2\pi t))$. Denote $\psi = \varphi \circ \gamma$, so $\psi : [0, 1] \to \mathbb R$ will be a continuous path where $\psi \mid_{[0, 1)}$ is injective. By the intermediate value theorem, find some $t \in [0, \frac{1}{2}]$ such that $\psi(t) = \frac{1}{2}[\psi(0) + \psi(\frac{1}{2})]$. Then by injectivity, $\psi(0) \neq \psi(\tfrac{1}{2})$ and so $\{\psi(0), \psi(t), \psi(\tfrac{1}{2})\}$ are all distinct, and in fact $t \in (0, \frac{1}{2})$. Then, again by IVT find some $u \in [\frac{1}{2}, 1]$ such that $\psi(u) = \frac{1}{2}[\psi(\tfrac{1}{2}) + \psi(1)] = \psi(t)$. Since $\psi \mid_{[0, 1)}$ is injective, the only possibility is $u = 1$, but this contradicts the fact that $\psi(t) \neq \psi(0) = \psi(1)$. Thus, there exists no injective continuous $\varphi : \mathbb R^2 \to \mathbb R$.
+\end{proof}
+
+\begin{proof}[Alternate Proof]
+    Assume FTSOC that $\varphi$ exists. Pick some point $p \in \mathbb R^2$ such that there exist $q,r \in \mathbb R^2$ where $\varphi(q) < \varphi(p) < \varphi(r)$. Such a $p$ must exist by injectivity. Let $A = \mathrm{im}(\varphi) \subseteq \mathbb R$, and note that we have $\varphi(\mathbb R^2 \setminus \{p\}) = A \setminus \{\varphi(p)\}$ by injectivity. However, $\mathbb R^2 \setminus \{p\}$ is path connected and thus connected, but $A \setminus \{\varphi(p)\}$ can be disconnected by $(-\infty, \varphi(p))$ and $(\varphi(p), \infty)$. These sets are disjoint, have nonempty intersections with $A \setminus \{\varphi(p)\}$ as witnessed by $\varphi(q)$ and $\varphi(r)$, and they cover $A \setminus \{\varphi(p)\}$. Thus, we have a contradiction with the fact that continuous images of connected spaces are connected. 
+\end{proof}
+
+\newpage{}
+\paragraph{Problem 4.} Let $X$ be a connected topological space such that every point has a neighborhood homeomorphic to $\mathbb R^2$. Then $X$ is path connected.
+\begin{proof}
+    If $X$ is empty, it is trivially path connected. Otherwise, choose any $x_0 \in X$, and consider its path-connected component $A \ni x_0$. We wish to show that $A$ is open as a union of open sets. Let $x \in A$, and find a neighborhood $N \ni x$ with a homeomorphism $\varphi : N \to \mathbb R^2$. Find a set $U_0 \subseteq N$ containing $x$ and open in $X$, and find an open ball $B(\varphi(x), \varepsilon) \subseteq \varphi(U_0)$. The preimage of this open ball is open in both $N$ and $X$, so let $U = \varphi^{-1}(B(\varphi(x), \varepsilon))$ and note that $\varphi\mid_U : U \to B(\varphi(x), \varepsilon)$ is also a homeomorphism. Since open balls in $\mathbb R^2$ are path-connected, $U \ni x$ must also be path connected. Thus, $U \subseteq A$, and $A$ is open. We have shown that every path-connected component in $X$ is open, so in fact every path-connected component is clopen, as $A^C$ can be written as the union of every other open path-connected component. Since $A$ is nonempty and clopen and $X$ is connected, we have that $A = X$ and so $X$ is path-connected.
+\end{proof}
+
+\end{document}
+
+

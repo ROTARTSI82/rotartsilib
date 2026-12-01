@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+\usepackage[american, RPvoltages]{circuitikz}
+\usetikzlibrary{calc}
+\usepackage{hyperref}
+
+\begin{document}
+
+Grant Yang - E E 215 AI Midterm 2 Corrections
+
+\begin{center}
+\ctikzset{bipoles/length=1.1cm}
+\begin{circuitikz}[font=\small, line width=0.8pt]
+    % Op-amp
+    \node[op amp] (opamp) at (6.8, 2.7) {};
+
+    % Key coordinates anchored to op-amp pins
+    \coordinate (node_vn) at ($(opamp.-) + (-0.35, 0)$);
+    \coordinate (node_vx) at ($(node_vn) + (-1.80, 0)$);
+    \coordinate (r2_top)  at ($(node_vx) + (-1.25, 0)$);
+    \coordinate (r3_top)  at ($(node_vx) + (-2.50, 0)$);
+    \coordinate (lad_end) at ($(r3_top)  + (-0.95, 0)$);
+
+    % Infinite parallel resistor ladder (1k, 4k, 9k, ...)
+    \draw (node_vx) to[R, l_={$1\,\mathrm{k}\Omega$}, *-*] (node_vx |- 0,0);
+    \draw (r2_top)  to[R, l_={$4\,\mathrm{k}\Omega$}, *-*] (r2_top  |- 0,0);
+    \draw (r3_top)  to[R, l_={$9\,\mathrm{k}\Omega$}, *-*] (r3_top  |- 0,0);
+
+    % Top and bottom ladder rails extending left into ellipsis
+    \draw (lad_end) -- (node_vx);
+    \draw (lad_end |- 0,0) -- (node_vx |- 0,0);
+    \node[font=\large] at ($(lad_end) + (-0.35, -1.55)$) {$\cdots$};
+    \node[above=3pt] at (node_vx) {$v_x$};
+
+    % Series resistor Rs into inverting (-) input
+    \draw (node_vx) to[R, l={$1\,\mathrm{k}\Omega$}, -*] (node_vn) -- (opamp.-);
+
+    % Non-inverting (+) input and voltage source Vn = 2 V
+    \coordinate (vn_top) at ($(opamp.+) + (-1.30, 0)$);
+    \draw (vn_top |- 0,0) to[V, l_={$2\,\mathrm{V}$}, *-] (vn_top) -- (opamp.+);
+
+    % Feedback resistor Rf = 3 kOhm from inverting input to output node vo
+    \coordinate (rf_left)  at ($(node_vn) + (0, 1.35)$);
+    \coordinate (vo_tap)   at ($(opamp.out) + (0.75, 0)$);
+    \coordinate (rf_right) at (vo_tap |- rf_left);
+
+    \draw (node_vn) -- (rf_left)
+          to[R, l={$3\,\mathrm{k}\Omega$}] (rf_right)
+          -- (vo_tap) to[short, *-] (opamp.out);
+    \node[above left=2pt] at (vo_tap) {$v_o$};
+
+    % Load resistor Ro = 1 kOhm from vo to ground
+    \draw (vo_tap) to[R, l={$1\,\mathrm{k}\Omega$}, -*] (vo_tap |- 0,0);
+
+    % Negative power rail (-12 V) connected to opamp.down with current i2
+    \coordinate (vneg_gnd) at (opamp.down |- 0,0);
+    \draw (vneg_gnd) to[V, l^=$V_n$, a_=$12\,\mathrm{V}$, invert, *-] (opamp.down);
+    % \draw[->, >=stealth, thick]
+    %       ($(opamp.down) + (-0.52, -0.35)$) -- ($(vneg_gnd) + (-0.52, 0.35)$)
+    %       node[midway, left] {$1\,\mathrm{mA}$};
+
+    % Positive power rail (+12 V) with wire hop over the Rf-to-vo wire
+    \coordinate (sup_top)  at ($(opamp.up) + (0, 0.50)$);
+    \coordinate (cross)    at (vo_tap |- sup_top);
+    \coordinate (vpos_top) at ($(cross) + (1.70, 0)$);
+    \coordinate (vpos_gnd) at (vpos_top |- 0,0);
+
+    \draw (opamp.up) -- (sup_top)
+          -- ($(cross) + (-0.16, 0)$)
+          arc[start angle=180, end angle=0, radius=0.16]
+          -- (vpos_top);
+    \draw (vpos_gnd) to[V, l_={$12\,\mathrm{V}$}] (vpos_top);
+    \draw[->, >=stealth, thick]
+          ($(vpos_top) + (-0.25, 0.28)$) -- ($(cross) + (0.35, 0.28)$)
+          node[midway, above] {$i$};
+
+    % Continuous ground rail and ground symbol
+    \draw (node_vx |- 0,0) -- (vpos_gnd);
+    \draw ($(vneg_gnd)!0.5!(vo_tap |- 0,0)$) node[ground] {};
+\end{circuitikz}
+\end{center}
+
+\emph{AI was used to write the TiKz code for the above diagram. Problem and solution are my own. Source code available on \url{https://github.com/ROTARTSI82/rotartsilib/blob/master/tex/misc/ee215cursed.tex}}
+
+\paragraph{Problem} Consider the above circuit, where in the infinite row of resistors the $n$th resistor has a resistance of $n^2\,\mathrm{k}\Omega$. Suppose that the $-12\,\mathrm{V}$ source $V_n$ supplies $12\,\mathrm{mW}$ of power. Verify that the op-amp operates in the linear region, and determine the current $i$ drawn from the $+12\,\mathrm{V}$ source.
+
+\paragraph{Solution} For $V_n$ to supply $12\,\mathrm{mW}$, we must have a current of $1\,\mathrm{mA}$ flowing away from the negative power rail of the op-amp. Additionally, by the virtual short, the inverting input is at $2\,\mathrm{V}$. Write KCL at a supernode containing $v_o$ and the op-amp:
+\begin{align*}
+    0\,\mathrm{A} = i - 1\,\mathrm{mA} + \frac{2\,\mathrm{V} - v_o}{3\,\mathrm{k}\Omega} + \frac{0\,\mathrm{V}-v_o}{1\,\mathrm{k}\Omega}
+\end{align*}
+And another KCL at $v_x$:
+\begin{align*}
+0\,\mathrm{A} = \sum_{\ell=1}^\infty \frac{0\,\mathrm{V}-v_x}{\ell^2\,\mathrm{k}\Omega} + \frac{2\,\mathrm{V} - v_x}{1\,\mathrm{k}\Omega} = \frac{2\,\mathrm{V}}{1\,\mathrm{k}\Omega} - \left(1+\frac{\pi^2}{6}\right) \frac{v_x}{1\,\mathrm{k}\Omega}.
+\end{align*}
+And finally at the inverting input of the op-amp:
+\begin{align*}
+    0\,\mathrm{A} = \frac{v_x - 2\,\mathrm{V}}{1\,\mathrm{k}\Omega} + \frac{v_o - 2\,\mathrm{V}}{3\,\mathrm{k}\Omega}.
+\end{align*}
+Solving this system, we obtain $\boxed{i = 7.975\,\mathrm{mA}}$, $v_o = 5.732\,\mathrm{V}$, and $v_x = 0.756\,\mathrm{V}$. Additionally, our op-amp is linear as $-12\,\mathrm{V} \le v_o \le 12\,\mathrm{V}$.
+\end{document}
