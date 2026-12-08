@@ -24,3 +24,6 @@ def f4_tactic : peirce → not_not_elim := by
   apply hp (Q := Empty)
   intro h
   exact Empty.elim <| hnn h
+
+def puzzle_1 {a b : Type} : ((a → b) → a) → ((b → a) → b) → a × b :=
+  fun f g ↦ ⟨f (fun ia ↦ g (fun _ ↦ ia)), g (fun ib ↦ f fun _ ↦ ib)⟩

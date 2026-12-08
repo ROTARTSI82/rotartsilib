@@ -1,0 +1,80 @@
+
+
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb, mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage{float}
+\usepackage[hmargin=1in,vmargin=1in]{geometry}\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\usepackage{multicol}
+\usepackage{wasysym}
+\usepackage{fontawesome5}
+\usepackage{tasks}
+
+\begin{document}
+% Hungerford abstract algebra.
+\begin{center} 
+    {\large \textbf{Math 402A -- Homework 8}}
+    \smallskip \\ 
+    Grant Yang \hspace{1em} AU26
+\end{center}
+
+\paragraph{Problem 1.} (p. 161, \#21) $\mathbb Z_{20} / \langle 5 \rangle \cong \mathbb Z_5$
+\begin{proof}
+    Let $\pi_{20} : \mathbb Z \to \mathbb Z_{20}$ be the surjective quotient map. Note that for all $a, b \in \mathbb Z$, $a \equiv b \pmod{20}$ implies that $a \equiv b \pmod{5}$. Thus, the other quotient map $\pi_5 : \mathbb Z \to \mathbb Z_{5}$ is constant on the fibers of $\pi_{20}$, and by the universal property of the quotient it descends down to a ring homomorphism $\varphi : \mathbb Z_{20} \to \mathbb Z_5$ such that $\pi_{5}= \varphi \circ \pi_{20}$. Thus, $\varphi$ is clearly surjective and has $\ker \varphi = \langle \pi_{20}(\langle 5 \rangle)\rangle = \langle 5 \rangle$. By the first isomorphism theorem, we have our result.
+\end{proof}
+
+\paragraph{Problem 2.} (p. 161, \#22) Let $f : R \to S$ be a ring homomorphism. If $J \subseteq S$ is an ideal and $I = \{r \in R : f(r) \in J\}$, then $I$ is an ideal in $R$ and $\ker f \subseteq I$.
+\begin{proof}
+    Let $a, b \in I$, so $f(a) \in J$ and $f(b) \in J$. We can compute $f(a - b) = f(a) - f(b) \in J$, so $a - b \in I$. Let $r \in R$. Then, $f(ar) = f(a) f(r) \in J$ and $f(ra) = f(r) f(a) \in J$. Thus, $ar \in I$ and $ra \in I$, and further $I$ is nonempty as $f(0) = 0 \in J$, so $0 \in I$. We must have that $I$ is an ideal. Additionally, for any $r \in \ker f$, we have $f(r) = 0 \in J$, so $r \in I$. Thus, $\ker f \subseteq I$.
+\end{proof}
+
+\paragraph{Problem 3.} (p. 166, \#3 (both parts))
+\begin{enumerate}
+\item[(a)] For all $p \in \mathbb Z \setminus \{0\}$, $p$ is prime if and only if $\langle p \rangle$ is maximal in $\mathbb Z$. 
+\begin{proof}
+    ($\implies$) Let $J$ be an ideal such that $\langle p \rangle \subsetneq J \subseteq \mathbb Z$. Let $a \in J$ be such that $a \not\in \langle p \rangle$, so $p \nmid a$ and $a \neq 0$. Then, since $p$ is prime, $\mathrm{gcd}(p, a) = 1$, and by Bezout's identity there exist $m, n \in \mathbb Z$ such that $mp + na = 1$. Thus, $1 \in J$, and $J = \mathbb Z$.
+
+    ($\impliedby$) Note that ideals are closed under negation, so $\langle p \rangle = \langle -p \rangle$. Further, $\langle 1 \rangle = \mathbb Z$ is not maximal by definition, so we are free to only consider $p > 1$. Let $0 < d < p$ be any divisor of $p$ with $p = d \cdot k$ for some $k \in \mathbb Z$, and note that $d \not\in \langle p \rangle$. By the maximality of the ideal, we have $\langle p, d \rangle = \mathbb Z$, so let $m, n \in \mathbb Z$ be such that $m p + n d = 1$. Then, $(mk + n) d = 1$, forcing $mk + n = \pm 1$ and $d = \pm 1$ (in fact, $d = 1$). Thus, $p$ is prime.
+\end{proof}
+\item[(b)] Let $F$ be a field and $p(x) \in F[x]$. $p(x)$ is irreducible if and only if $\langle p(x) \rangle$ is maximal in $F[x]$.
+\begin{proof}
+    ($\implies$) Let $J$ be an ideal such that $\langle p(x) \rangle \subsetneq J \subseteq F[x]$. Let $a \in J$ be such that $a \not\in \langle p \rangle$, so $a \neq 0$ and $p \nmid a$. Then, since $p$ is irreducible, $\mathrm{gcd}(p, a) = 1$, and by Bezout's identity/the extended Euclidean algorithm there exist $f, g \in F[x]$ and a unit $u \in F^\times$ such that $fp + ga = u$. Thus, $u \in J$, so in fact $1 \in J$ and $J = F[x]$.
+
+    ($\impliedby$) Note $\deg(p) \ge 1$ as $\{0\}$ and $F[x]$ are not maximal. If $\deg(p) = 1$, then $p$ is always irreducible. Otherwise, assume for contradiction that $p = f\cdot g$ for non-constant $f,g \in F[x]$ with $\deg(f) < \deg(p)$. The only polynomial with degree less than $\deg(p)$ in $\langle p \rangle$ is $0$, so $f, g \not\in \langle p \rangle$. By maximality, $\langle p, f\rangle = F[x]$, so write $1 = ap + bf$ for $a, b \in F[x]$. Note $1 = (a g + b) f$, so $f$ is a unit, which contradicts the fact that $f$ is non-constant.
+\end{proof}
+\end{enumerate}
+
+\paragraph{Problem 4.} (p. 166, \#11) The principal ideal $\langle x - 1 \rangle \subseteq \mathbb Z[x]$ is prime but not maximal. \begin{proof}
+    Let $a, b \in \mathbb Z[x]$ be such that $ab \in \langle x - 1\rangle$. Since $x-1$ is irreducible and $\mathbb Z[x]$ is a UFD, $x-1$ is also prime and so either $x-1 \mid a$ or $x-1 \mid b$, i.e. $a \in \langle x-1 \rangle$ or $b \in \langle x - 1 \rangle$. Thus, this ideal is prime. (Note: we could also try doing $\mathbb Z[x] / \langle x - 1\rangle \cong \mathbb Z$ is an integral domain, but that runs into the same problem and we need either monic division or UFD anyways, or do awful algebra tricks).
+
+    However, this ideal is not maximal. Note that $2 \not\in \langle x - 1\rangle$ since all nonzero polynomials in that ideal have $\deg(f) \ge 1$. We have that $\langle x- 1, 2 \rangle \neq \mathbb Z[x]$. Assume FTSOC that $1 \in \langle x-1, 2 \rangle$, and let $f,g \in \mathbb Z[x]$ be such that $1 = f(x)\cdot (x- 1) + 2g(x)$. Then, evaluating those polynomials at $1$, we get $1 = f(1) \cdot 0 + 2 g(1)$, or $1 = 2 g(1)$, a contradiction.
+\end{proof}
+
+\paragraph{Problem 5.} (p. 167, \#21 (both parts))
+\begin{enumerate}
+\item[(a)] The Gaussian integers $R = \{a + bi : a, b \in \mathbb Z\}$ is a subring of $\mathbb C$, and $M = \{ a + b i : 3 \mid a \land 3 \mid b \}$ is a maximal ideal in $R$. \begin{proof}
+    Obviously this is a subring come on. The integers are closed under subtraction and multiplication, and so is $R$. We can verify that $0 \in R$, and for any $a + bi$ and $c + di$ we get:
+    \begin{align*}
+        (a + bi) - (c + di) &= (a - c) + (b - d) i \in R \\
+        (a + b i) \cdot (c + di) &= (ac - bd) + (ad + bc) i \in R.
+    \end{align*}
+    Looking at the equations above, $M$ is clearly nonempty with $0 \in M$ and closed under subtraction and arbitrary multiplication by the basic properties of divisibility. The ideal $M$ is maximal. Let $J \supsetneq M$ be any ideal containing $M$, and choose any $z \in J \setminus M$. By doing normal integer division twice, write $z = 3\cdot q + r$ with $0 \le \mathrm{Re}(r) < 3$ and $0 \le \mathrm{Im}(r) < 3$. Since $3, 3i \in M$, we in fact can write $z = 3 \cdot u + s$ with $|\mathrm{Re}(s)| \le 1$ and $|\mathrm{Im}(s)| \le 1$. Because $z \not\in M$, $s$ must be nonzero, and so $s\overline{s} \in \{1, 2\}$. Then, $s\overline{s} =  (z - 3 \cdot u)\overline{s} \in J$, so either $1 \in J$ or $2 \in J$. Since $3 \in M \subseteq J$, in either case we have $1 \in J$ and so $J = R$.
+\end{proof}
+\item[(b)] $R / M$ is a field with nine elements. \begin{proof}
+    The fact that $R/M$ is a field follows from the fact that $M$ is maximal and $R$ is a commutative ring with identity. To count the number of elements in $R / M$, the same argument using the division algorithm above shows that any equivalence class $M + z$ is equal to some $M + r$ with $|\mathrm{Re}(r)| \le 1$ and $|\mathrm{Im}(r)| \le 1$. Thus, $|R/M| \le 9$. Further, these equivalence classes are distinct. Let $r_1, r_2 \in R$ be such that $|\mathrm{Re}(r_i)| \le 1$ and $|\mathrm{Im}(r_i)| \le 1$. Suppose that $r_1 - r_2 \in M$, so $|\mathrm{Re}(r_1 - r_2)| \le 2$ and $|\mathrm{Im}(r_1 - r_2)| \le 2$. The only number with $3$ as a divisor in this range is $0$, so in fact $r_1 = r_2$. Thus, $|R/M| \ge 9$, and $R/M$ is a field with 9 elements.
+\end{proof}
+\end{enumerate}
+
+\paragraph{Problem 6.} (p. 167, \#22) Let $R = \mathbb Z[i]$ as above, and let $J = \{a + b i : 5 \mid a \land 5 \mid b \}$. Then $J$ is not maximal in $R$.
+\begin{proof}
+    By the definition of $J$, notice that $J = \langle 5 \rangle$. Note that $5 = (2 -i)(2 + i)$, so clearly $\langle 5 \rangle \subsetneq \langle 2 + i \rangle \subsetneq \mathbb Z[i]$. The proper containments follow from the fact that $1 \not\in \langle 2 + i \rangle$ and $2 + i \not\in \langle 5 \rangle$, as the norm of any nonzero element in a principal ideal must be greater than or equal to the norm of the generator. Thus, $J$ is not maximal.
+\end{proof}
+
+\paragraph{Problem 7.} Use norms to explain why in $\mathbb{Z}[i]$, $2+5i$ is not a factor of $1+6i$ and $1+2i$ is not a factor of $7+3i$.
+\begin{proof}
+    Recall that norm $N : \mathbb Z[i] \to \mathbb Z_{\ge 0}$ is defined as $N(z) = z \overline{z}$, and $N(wz) = N(w)N(z)$. Note that if $w \mid z$, then $z = x w$ for some $x \in \mathbb Z[i]$, so $N(z) = N(x) N(w)$ and $N(w) \mid N(z)$. We can compute that $N(2 + 5i) = 29$ and $N(1 + 6i) = 37$, and since $29 \nmid 37$ it must be that $2+5i$ is not a factor of $1+6i$. Similarly, $N(1+2i) = 5$ does not divide $N(7+3i) = 58$, so $1+2i$ is not a factor of $7+3i$.
+\end{proof}
+
+\end{document}

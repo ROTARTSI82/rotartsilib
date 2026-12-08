@@ -1,0 +1,71 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb, mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[hmargin=1in,vmargin=1in]{geometry}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{quiver}
+
+\begin{document}
+
+\begin{center} {\large \textbf{Math 441A -- Homework 8}} \smallskip \\ 
+    Grant Yang \hspace{1em} AU26
+\end{center}
+
+\paragraph{Problem 1.} A subset $A \subseteq \mathbb R^n$ is compact if and only if every real-valued continuous function on $A$ is bounded. 
+
+\begin{proof}
+    ($\implies$) Let $A \subseteq \mathbb R^n$ be compact and let $f : A \to \mathbb R$ be continuous. The image $f(A)$ must be compact, and by Heine-Borel $f(A)$ is closed and bounded.
+
+    ($\impliedby$) We prove the contrapositive. Suppose $A$ is not compact, so by Heine-Borel $A$ is either not closed or unbounded. If $A$ is unbounded, then clearly $f : A \to \mathbb R$ given by $x \mapsto d(0, x)$ is an unbounded continuous function. On the other hand, if $A$ is not closed, there exists some $p \in A^C$ such that every open neighborhood $U \ni p$ intersects $A$. Consider the function $f : A \to \mathbb R$ given by $x \mapsto 1/d(p, x)$. Since $p \not\in A$, $f$ will be continuous on $A$, and for any real $b > 0$ we can find some $x \in A \cap B(p, 1/b)$, so $f(x) \ge b$. Thus, $f$ is unbounded and continuous.
+\end{proof}
+
+\paragraph{Problem 2.} Let $X = C[0, 1]$ with the $d_\infty$ metric. The closed ball $\overline{B}(0, 1)$ around the $0$ function is not compact, and $X$ is connected.
+
+\begin{proof}
+    First, we show that all evaluation maps $\mathbf{ev}_x : (C[0, 1], d_\infty) \to \mathbb R$ given by $f \mapsto f(x)$ are continuous. Let $\varepsilon > 0$ and $f \in C[0, 1]$. Taking $\delta = \varepsilon$, we get that for all $g \in C[0, 1]$ such that $d_\infty(g, f) < \delta$, \[|\mathbf{ev}_x(f) - \mathbf{ev}_x(g)| = |f(x) - g(x)| \le d_\infty(f, g) < \delta = \varepsilon.\]
+
+    Assume for contradiction that $\overline{B}(0, 1)$ is compact. Consider the following family: \begin{align*}A_i &= \{ f \in \overline{B}(0, 1) : f(0) = 1 \land \forall x \in (\tfrac{1}{i+1}, 1], f(x) = 0 \} \qquad i \in \mathbb N. \\
+    &= \overline{B}(0, 1) \cap \mathbf{ev}_0^{-1}(\{1\}) \cap \bigcap_{x \in (\frac{1}{i+1}, 1]} \mathbf{ev}_x^{-1}(\{0\}).\end{align*}
+    Note that every $A_i$ is closed as the intersection of closed sets, and that this family will have the finite intersection property: firstly, every ${A_i}$ will be nonempty for all $i$ as it will always contain
+    \[
+        f(x) = \begin{cases}
+            1 - (i + 1) x & x \le \frac{1}{i+1} \\
+            0 & \text{otherwise}.
+        \end{cases}
+    \]
+    Additionally, ${A_1} \supseteq {A_2} \supseteq \cdots$, so the intersection of any finite subfamily will simply be equal to ${A_N}$ for some $N$. Thus, using the result from \textbf{Problem 4}, there must exist some $f \in \bigcap_{i = 1}^\infty {A_i}$. However, since for any $\varepsilon > 0$ there will exist some $n$ such that $f \in A_n$ forces $f(\varepsilon) = 0$, we must have that \[f(x) = \begin{cases}
+        1 & x = 0 \\
+        0 & \text{otherwise},
+    \end{cases}\]
+    which is discontinuous, contradicting the fact that $f \in C[0, 1]$.
+\end{proof}
+
+Additionally, $X$ is connected since for any $f \in C[0, 1]$ with $f \neq 0$, $\gamma : [0, 1] \to C[0, 1]$ given by $t \mapsto t\cdot f$ connects $f$ to $0$, so $X$ is path-connected and thus connected. The map $\gamma$ is continuous as $|t - t_0| < \varepsilon / |f|_\infty$ implies $d_\infty(\gamma(t), \gamma(t_0)) < \varepsilon$ for any $\varepsilon > 0$.
+
+\paragraph{Problem 3.} Compact Hausdorff spaces are normal.
+\begin{proof}
+    Let $X$ be a compact Hausdorff space, and let $F_1, F_2 \subseteq X$ be disjoint closed sets. Note that $F_1$ and $F_2$ are compact as closed subsets of a compact space. For every $(x, y) \in F_1 \times F_2$, find disjoint open sets $U_{x,y} \ni x$ and $V_{x,y} \ni y$. 
+
+    Fix some $x \in F_1$, and note that $\{V_{x,y}\}_{y \in F_2}$ is an open cover of $F_2$. Find a finite subcover, i.e. let $V_x = \bigcup_{y \in J_x} V_{x, y}$ be such that $J_x \subseteq F_2$ is finite and $V_x \supseteq F_2$. Define $U_x = \bigcap_{y \in J_x} U_{x, y}$, and note it is disjoint from $V_x$ and open as a finite intersection of open sets. The family $\{U_x\}_{x \in F_1}$ covers $F_1$, and we can find a finite subcover, i.e. some finite $I \subseteq F_1$ such that $U=\bigcup_{x \in I} U_x \supseteq F_1$. Then, $V=\bigcap_{x \in I} V_x$ is open and disjoint from $U$, and further $V \supseteq F_2$. Thus, $X$ is normal.
+\end{proof}
+
+\paragraph{Problem 4.} A family of sets has the \emph{finite intersection property} if every finite subfamily has a non-empty intersection. A space $X$ is compact if and only if, for every family of closed subsets $\{V_\alpha\}_{\alpha \in I}$ of $X$ with the finite intersection property, the whole family has non-empty intersection.
+
+\begin{proof}
+    ($\implies$) Let $\{V_\alpha\}_{\alpha \in I}$ be a family of closed sets with the finite intersection property, and assume for contradiction that $\bigcap_{\alpha \in I} V_\alpha = \varnothing$. Then, $\bigcup_{\alpha \in I} V_\alpha^C = X$ is an open cover of $X$. By compactness, find a finite subcover indexed by a finite $J \subseteq I$ such that $\bigcup_{\alpha \in J} V_\alpha^C = X$, so $\bigcap_{\alpha \in J} V_\alpha = \varnothing$. This directly contradicts the finite intersection property.
+
+    ($\impliedby$) Let $\{U_i\}_{i \in I}$ be any open cover of $X$. Then, $\bigcap_{i \in I} U_i^C = \varnothing$, so by the contrapositive of our hypothesis, the family of closed sets $\{U_i^C\}_{i \in I}$ does not have the finite intersection property. Thus, we can find some finite subfamily indexed by $J \subseteq I$ where $\bigcap_{i \in J} U_i^C = \varnothing$, so $\bigcup_{i \in J} U_i = X$ and we have a finite subcover for $\{U_i\}_{i \in I}$.
+\end{proof}
+
+\paragraph{Bonus.} Compact metric spaces are subsequentially compact.
+\begin{proof}
+    Let $(X,d)$ be a compact metric space. Let $(x_n) : \mathbb N \to X$ be any sequence, and consider the tails $T_i := \{ x_n : n \ge i \}$. Define the family of closed sets $\{\overline{T_i}\}_{i \in \mathbb N}$, and note this family has the finite intersection property from \textbf{Problem 4}: every $\overline{T_i}$ must be nonempty by definition, and $\overline{T_1} \supseteq \overline{T_2} \supseteq \cdots$. Then, since $X$ is compact, the entire family must have nonempty intersection $\overline{T} = \bigcap_{i \in \mathbb N} \overline{T_i}$. Let $w \in \overline{T}$, and note that for any $i \in \mathbb N$ and $\varepsilon > 0$, $B(w, \varepsilon) \cap T_i$ is nonempty. If it were empty, then $\overline{T_i} \setminus B(w, \varepsilon)$ yields a smaller closed set containing $T_i$, contradicting the minimality of $\overline{T_i}$. Thus, we can choose a convergent subsequence $x_{k_n}$ by picking $k_1 = 1$ and $k_{n+1}$ to be such that $k_{n+1} > k_n$ and $x_{k_{n+1}} \in B(w, 1/n) \cap T_{k_n+1}$.
+\end{proof}
+
+\end{document}
+
+

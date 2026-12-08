@@ -82,7 +82,7 @@ Grant Yang - E E 215 AI Midterm 2 Corrections
 \end{circuitikz}
 \end{center}
 
-\emph{AI was used to write the TiKz code for the above diagram. Problem and solution are my own. Source code available on \url{https://github.com/ROTARTSI82/rotartsilib/blob/master/tex/misc/ee215cursed.tex}}
+\emph{AI was used to write the TikZ code for the above diagram. Problem and solution are my own. Source code available at \url{https://github.com/ROTARTSI82/rotartsilib/blob/master/tex/misc/ee215cursed.tex}}
 
 \paragraph{Problem} Consider the above circuit, where in the infinite row of resistors the $n$th resistor has a resistance of $n^2\,\mathrm{k}\Omega$. Suppose that the $-12\,\mathrm{V}$ source $V_n$ supplies $12\,\mathrm{mW}$ of power. Verify that the op-amp operates in the linear region, and determine the current $i$ drawn from the $+12\,\mathrm{V}$ source.
 
@@ -99,4 +99,7 @@ And finally at the inverting input of the op-amp:
     0\,\mathrm{A} = \frac{v_x - 2\,\mathrm{V}}{1\,\mathrm{k}\Omega} + \frac{v_o - 2\,\mathrm{V}}{3\,\mathrm{k}\Omega}.
 \end{align*}
 Solving this system, we obtain $\boxed{i = 7.975\,\mathrm{mA}}$, $v_o = 5.732\,\mathrm{V}$, and $v_x = 0.756\,\mathrm{V}$. Additionally, our op-amp is linear as $-12\,\mathrm{V} \le v_o \le 12\,\mathrm{V}$.
+
+Exact forms:
+\[i = 11 - \frac{48}{6 + \pi^2}\,\mathrm{mA},\qquad v_o = 8 - \frac{36}{6+\pi^2}\,\mathrm{V},\qquad v_x = \frac{12}{6+\pi^2}\,\mathrm{V}. \]
 \end{document}
